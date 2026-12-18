@@ -1,2 +1,10 @@
 import { defineConfig } from "astro/config";
-export default defineConfig({ output: "static", trailingSlash: "always", build: { format: "directory" } });
+
+const site = process.env.PUBLIC_SITE_URL?.trim() || undefined;
+
+export default defineConfig({
+  site,
+  output: "static",
+  trailingSlash: "always",
+  build: { format: "directory" }
+});
