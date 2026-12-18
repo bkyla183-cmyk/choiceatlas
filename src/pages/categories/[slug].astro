@@ -1,0 +1,7 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {categories} from "../../data/categories";
+export function getStaticPaths(){return categories.map((category)=>({params:{slug:category.slug},props:{category}}));}
+const {category}=Astro.props;
+---
+<BaseLayout title={category.name} description={category.description} canonicalPath={`/categories/${category.slug}/`}><section class="container prose"><span class="eyebrow">Category research</span><h1>{category.name}</h1><p>{category.description}</p><h2>Topics in this category</h2><ul>{category.subcategories.map((item)=><li>{item}</li>)}</ul><p class="muted">Reviews and buying guides will appear only after research, source checks, and editorial review. This page does not imply that products have been tested or ranked.</p><p><a href="/categories/">← Browse all categories</a></p></section></BaseLayout>
