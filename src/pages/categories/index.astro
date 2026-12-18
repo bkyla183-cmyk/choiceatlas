@@ -11,7 +11,7 @@ import {categories} from "../../data/categories";
     <div class="directory-search"><span aria-hidden="true">⌕</span><input id="category-filter" type="search" placeholder="Search categories and topics…" autocomplete="off"/><kbd>/</kbd></div>
     <p class="search-status" id="search-status" aria-live="polite">{categories.length} categories</p>
     <div class="category-grid directory-grid" id="category-results">
-      {categories.map((category,index)=><a class="category-card directory-card" data-search={`${category.name} ${category.description} ${category.subcategories.join(" ")}`.toLowerCase()} href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h2>{category.name}</h2><p>{category.description}</p><span class="subcategory-preview">{category.subcategories.slice(0,4).join(" · ")}{category.subcategories.length>4?" · More":""}</span><span class="card-arrow" aria-hidden="true">↗</span></a>)}
+      {categories.map((category,index)=><a class="category-card directory-card" data-search={`${category.name} ${category.description} ${category.subcategories.join(" ")}`.toLowerCase()} href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h2>{category.name}</h2><p>{category.description}</p><span class="subcategory-preview">{category.groups ? category.groups.map((group)=>`${group.label}: ${group.items.length}`).join(" · ") : category.subcategories.slice(0,4).join(" · ")}{!category.groups && category.subcategories.length>4 ? " · More" : ""}</span><span class="card-arrow" aria-hidden="true">↗</span></a>)}
     </div>
     <p class="empty-search" id="empty-search" hidden>No matching category yet. Try a broader term.</p>
     <p class="directory-disclaimer">A category is a research area, not a product endorsement. Listings do not imply that products have been reviewed, tested, or ranked.</p>
@@ -36,11 +36,11 @@ import {categories} from "../../data/categories";
       input.addEventListener("input", filter);
       const params = new URLSearchParams(location.search);
       if (params.has("q")) { input.value = params.get("q") ?? ""; filter(); }
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName ?? "")) {
+          event.preventDefault(); input.focus();
+        }
+      });
     }
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) {
-        event.preventDefault(); input.focus();
-      }
-    });
   </script>
 </BaseLayout>
