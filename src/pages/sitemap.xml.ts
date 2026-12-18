@@ -15,6 +15,8 @@ export const GET: APIRoute = ({ site }) => {
   const pages: Array<{ path: string; lastmod?: string }> = [
     { path: "/" },
     { path: "/categories/" },
+    { path: "/guides/" },
+    { path: "/guides/how-to-compare-products/", lastmod: "2026-12-19" },
     { path: "/about/" },
     { path: "/editorial-standards/" }
   ];
