@@ -38,3 +38,7 @@ The future `/go/:offerId` route is approval-gated. Unknown, pending, expired, pa
 
 ## Excluded until explicitly approved
 Paid APIs, subscriptions, hosted databases, Firebase, Supabase, analytics trackers, ad networks, domain purchases, and paid data feeds.
+
+
+## Competitive benchmark
+See `docs/competitive-benchmark.md` for documented patterns from Wirecutter, RTINGS, and Tom's Guide, and how ChoiceAtlas adapts them without claiming equivalent testing resources.
