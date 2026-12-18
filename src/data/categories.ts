@@ -31,7 +31,9 @@ for (const category of categories) {
   if (new Set(category.subcategories.map((topic) => topic.toLowerCase())).size !== category.subcategories.length) throw new Error(`Duplicate topic in ${category.slug}`);
   if (category.groups) {
     const grouped = category.groups.flatMap((group) => group.items);
-    if (grouped.length !== category.subcategories.length || grouped.some((topic) => !category.subcategories.includes(topic)) ||
+    if (grouped.length !== category.subcategories.length || new Set(grouped).size !== grouped.length ||
+        grouped.some((topic) => !category.subcategories.includes(topic)) ||
+        new Set(category.groups.map((group) => group.label.toLowerCase())).size !== category.groups.length ||
         category.groups.some((group) => !group.label.trim() || group.items.length === 0)) throw new Error(`Category groups do not match topics: ${category.slug}`);
   }
 }
