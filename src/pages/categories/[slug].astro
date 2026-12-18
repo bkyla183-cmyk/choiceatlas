@@ -4,7 +4,7 @@ import {categories} from "../../data/categories";
 export function getStaticPaths(){return categories.map((category)=>({params:{slug:category.slug},props:{category}}));}
 const {category}=Astro.props;
 ---
-<BaseLayout title={category.name} description={category.description} canonicalPath={`/categories/${category.slug}/`}>
+<BaseLayout title={category.name} description={category.description} canonicalPath={`/categories/${category.slug}/`} indexable={false}>
   <section class="container prose category-detail">
     <a class="back-link" href="/categories/">← All categories</a>
     <span class="eyebrow">Research area</span>
