@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishableComparisons } from "../../data/comparisons";
+const publishedComparisons = getPublishableComparisons();
+export function getStaticPaths() {
+  return publishedComparisons.map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } }));
+}
+const { comparison } = Astro.props;
+---
+<BaseLayout title={comparison.title} description={comparison.introduction} canonicalPath={`/compare/${comparison.slug}/`}>
+  <article class="container prose comparison-detail">
+    <span class="eyebrow">Head-to-head comparison</span>
+    <h1>{comparison.title}</h1>
+    <p class="category-lead">{comparison.introduction}</p>
+    <p class="product-meta">Methodology {comparison.methodologyVersion} · Updated {comparison.updatedAt}</p>
+    <div class="comparison-products">
+      {comparison.comparedProducts.map((product)=><section class="comparison-product"><span class="eyebrow">{product.brand}</span><h2>{product.name}</h2>{product.model && <p>{product.model}</p>}<a href={`/products/${product.slug}/`}>Read product research →</a></section>)}
+    </div>
+    <h2>Side-by-side criteria</h2>
+    <div class="comparison-table-wrap"><table class="comparison-table"><thead><tr><th scope="col">Criterion</th>{comparison.comparedProducts.map((product)=><th scope="col">{product.name}</th>)}</tr></thead><tbody>{comparison.criteria.map((criterion)=><tr><th scope="row">{criterion.name}<small>{criterion.explanation}</small></th>{comparison.comparedProducts.map((product)=><td>{criterion.values[product.id]}<small><a href={criterion.evidence[product.id]} rel="nofollow noopener noreferrer">Evidence</a></small></td>)}</tr>)}</tbody></table></div>
+    <section><h2>Our conclusion</h2><p>{comparison.verdict}</p></section>
+    <section><h2>Comparison sources</h2><ul class="source-list">{comparison.sources.map((source)=><li><a href={source.url} rel="nofollow noopener noreferrer">{source.publisher}</a> · {source.evidenceType} · checked {source.checkedAt}</li>)}</ul></section>
+  </article>
+</BaseLayout>
