@@ -5,7 +5,7 @@
 An independent, English-first product research and comparison platform. The project is in development and is not yet a launched affiliate website.
 
 ## Principles
-- Independent repository and project; do not combine with Numeriq or PDFQuick.
+- Independent repository and project; never combine with Numeriq or PDFQuick.
 - No Firebase, Supabase, paid APIs, subscriptions, or paid data feeds without explicit approval.
 - Never fabricate prices, ratings, review counts, specifications, tests, availability, merchants, or commissions.
 - Separate product identity from market-specific merchant offers.
@@ -13,7 +13,7 @@ An independent, English-first product research and comparison platform. The proj
 - Build, validate, and audit before domain purchase or launch.
 
 ## Technology
-Astro + TypeScript with static HTML generation and version-controlled local data. No database or external data service is required for the initial build.
+Astro + TypeScript, static HTML generation, and version-controlled local data. No database or external data service is required for the initial build.
 
 ## Local development
 Requires Node.js 22+.
@@ -29,8 +29,10 @@ npm run preview
 ## Structure
 - `src/pages/`: public routes
 - `src/layouts/`: shared layout and metadata
-- `src/data/`: taxonomy and local content
+- `src/data/categories.ts`: navigational taxonomy
+- `src/data/catalog.ts`: evidence-first product and merchant-offer contracts
 - `src/styles/`: responsive design system
 - `docs/`: architecture and editorial standards
+- `.github/workflows/ci.yml`: automated checks on pushes and pull requests
 
-See `docs/architecture.md` and `docs/editorial-standards.md`.
+Empty product and offer arrays are intentional. No product is reviewed, ranked, or tested until its evidence and editorial record exist.
