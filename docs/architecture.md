@@ -12,7 +12,8 @@ An English-first global product research and comparison platform. The initial bu
 
 ## Data boundaries
 - `src/data/categories.ts`: navigation taxonomy only.
-- `src/data/catalog.ts`: typed product evidence and merchant-offer contracts.
+- `src/data/catalog.ts`: typed product evidence and merchant-offer contracts with freshness and approval checks.
+- `src/data/markets.ts`: candidate market registry; all markets remain research-only until merchant and legal coverage is verified.
 - Product records retain stable IDs, brand/model/variant, source URLs, source publisher, market, evidence type, checked timestamps, and editorial status.
 - Merchant offers are separate from product identity and retain merchant, market, currency, price timestamp, destination, affiliate destination, verification, and approval state.
 - Empty product and offer arrays are intentional until real records are researched.
