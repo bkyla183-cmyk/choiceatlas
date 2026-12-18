@@ -2,8 +2,15 @@
 import "../styles/global.css";
 interface Props { title:string; description:string; canonicalPath?:string; indexable?:boolean }
 const {title,description,canonicalPath=Astro.url.pathname,indexable=true}=Astro.props;
-const siteUrl=import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/,"");
+const siteUrl=Astro.site?.toString().replace(/\/$/,"");
 const canonical=siteUrl?new URL(canonicalPath,siteUrl).toString():undefined;
+const websiteSchema=siteUrl?JSON.stringify({
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ChoiceAtlas",
+  "description":"Independent product research and comparisons built around evidence and transparency.",
+  "url":siteUrl
+}).replace(/</g,"\\u003c"):undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -18,6 +25,7 @@ const canonical=siteUrl?new URL(canonicalPath,siteUrl).toString():undefined;
     <meta name="color-scheme" content="light"/>
     <title>{title} | ChoiceAtlas</title>
     {canonical&&<link rel="canonical" href={canonical}/>}
+    {websiteSchema&&<script type="application/ld+json" set:html={websiteSchema}/>}
     <meta property="og:type" content="website"/>
     <meta property="og:site_name" content="ChoiceAtlas"/>
     <meta property="og:title" content={title}/>
