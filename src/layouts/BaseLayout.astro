@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
-interface Props { title:string; description:string; canonicalPath?:string }
-const {title,description,canonicalPath=Astro.url.pathname}=Astro.props;
+interface Props { title:string; description:string; canonicalPath?:string; indexable?:boolean }
+const {title,description,canonicalPath=Astro.url.pathname,indexable=true}=Astro.props;
 const siteUrl=import.meta.env.PUBLIC_SITE_URL?.replace(/\/$/,"");
 const canonical=siteUrl?new URL(canonicalPath,siteUrl).toString():undefined;
 ---
@@ -12,7 +12,7 @@ const canonical=siteUrl?new URL(canonicalPath,siteUrl).toString():undefined;
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="generator" content={Astro.generator}/>
     <meta name="description" content={description}/>
-    <meta name="robots" content="index,follow,max-image-preview:large"/>
+    <meta name="robots" content={indexable?"index,follow,max-image-preview:large":"noindex,follow"}/>
     <meta name="theme-color" content="#14243A"/>
     <meta name="color-scheme" content="light"/>
     <title>{title} | ChoiceAtlas</title>
