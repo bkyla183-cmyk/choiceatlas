@@ -4,4 +4,15 @@ import {categories} from "../../data/categories";
 export function getStaticPaths(){return categories.map((category)=>({params:{slug:category.slug},props:{category}}));}
 const {category}=Astro.props;
 ---
-<BaseLayout title={category.name} description={category.description} canonicalPath={`/categories/${category.slug}/`}><section class="container prose"><span class="eyebrow">Category research</span><h1>{category.name}</h1><p>{category.description}</p><h2>Topics in this category</h2><ul>{category.subcategories.map((item)=><li>{item}</li>)}</ul><p class="muted">Reviews and buying guides will appear only after research, source checks, and editorial review. This page does not imply that products have been tested or ranked.</p><p><a href="/categories/">← Browse all categories</a></p></section></BaseLayout>
+<BaseLayout title={category.name} description={category.description} canonicalPath={`/categories/${category.slug}/`}>
+  <section class="container prose category-detail">
+    <a class="back-link" href="/categories/">← All categories</a>
+    <span class="eyebrow">Research area</span>
+    <h1>{category.name}</h1>
+    <p class="category-lead">{category.description}</p>
+    <div class="category-detail-rule"></div>
+    <h2>Explore topics</h2>
+    <ul class="topic-list">{category.subcategories.map((item)=><li><span>{item}</span><span aria-hidden="true">↗</span></li>)}</ul>
+    <aside class="research-note"><strong>Research status</strong><p>This category is part of the ChoiceAtlas research structure. Individual reviews and buying guides will be published only after source verification and editorial review. This page does not claim that products have been tested or ranked.</p></aside>
+  </section>
+</BaseLayout>
