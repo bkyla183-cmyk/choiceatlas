@@ -6,11 +6,12 @@ export type EvidenceSource = {
   url: string; publisher: string; checkedAt: string; market?: string;
   evidenceType: "manufacturer" | "independent-review" | "regulatory" | "retailer" | "hands-on";
 };
+export type ProductImage = { src: string; alt: string; sourceUrl: string; usageRights: "manufacturer-press" | "licensed" | "original" | "user-provided" };
 export type ProductRecord = {
   id: string; slug: string; name: string; brand: string; model?: string;
   categorySlug: string; summary: string;
   status: "draft" | "desk-researched" | "hands-on-tested" | "published";
-  sources: EvidenceSource[]; lastVerifiedAt: string;
+  sources: EvidenceSource[]; lastVerifiedAt: string; images: ProductImage[];
   handsOnTest?: { testedBy: string; testedAt: string; methodUrl: string; duration?: string };
   editorialVerdict?: string;
   score?: { value: number; scale: number; methodologyVersion: string;
@@ -41,8 +42,10 @@ export function isPublishableProduct(product: ProductRecord, now = Date.now()): 
       !product.id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug) ||
       !product.name.trim() || !product.brand.trim() || !product.categorySlug) return false;
   if (!product.summary.trim() || !isRecentDate(product.lastVerifiedAt, 365 * 24 * 60 * 60_000, now) ||
-      product.sources.length === 0) return false;
+      product.sources.length === 0 || product.images.length === 0) return false;
   if (product.sources.some((source) => !source.publisher.trim() || !isRecentDate(source.checkedAt, 365 * 24 * 60 * 60_000, now) || !isHttpUrl(source.url))) return false;
+  if (product.images.some((image) => !image.alt.trim() || !image.src.startsWith("/product-images/") ||
+      !isHttpUrl(image.sourceUrl) || !image.usageRights)) return false;
   if (product.status === "hands-on-tested" && (!product.handsOnTest ||
       !product.handsOnTest.testedBy.trim() || !isRecentDate(product.handsOnTest.testedAt, 365 * 24 * 60 * 60_000, now) ||
       !isHttpUrl(product.handsOnTest.methodUrl))) return false;
