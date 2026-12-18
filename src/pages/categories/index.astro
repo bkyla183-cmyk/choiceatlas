@@ -2,4 +2,43 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import {categories} from "../../data/categories";
 ---
-<BaseLayout title="Product Categories" description="Browse ChoiceAtlas product research categories." canonicalPath="/categories/"><section class="container prose"><span class="eyebrow">Explore ChoiceAtlas</span><h1>Product categories</h1><p>Browse the areas we are organizing for future research. A category listing is not an endorsement or a claim that every product has been reviewed.</p><div class="category-grid">{categories.map((category)=><a class="category-card" href={`/categories/${category.slug}/`}><h3>{category.name}</h3><p>{category.description}</p></a>)}</div></section></BaseLayout>
+<BaseLayout title="Product Categories" description="Explore ChoiceAtlas product categories and find research topics by need." canonicalPath="/categories/">
+  <section class="container prose category-directory">
+    <span class="eyebrow">Explore ChoiceAtlas</span>
+    <h1>Find the right place to start.</h1>
+    <p class="directory-intro">Browse by category or search for a product area. We publish recommendations only when the research is ready and the evidence can be explained.</p>
+    <label class="sr-only" for="category-filter">Search categories and topics</label>
+    <div class="directory-search"><span aria-hidden="true">⌕</span><input id="category-filter" type="search" placeholder="Search categories and topics…" autocomplete="off"/><kbd>/</kbd></div>
+    <p class="search-status" id="search-status" aria-live="polite">{categories.length} categories</p>
+    <div class="category-grid directory-grid" id="category-results">
+      {categories.map((category,index)=><a class="category-card directory-card" data-search={`${category.name} ${category.description} ${category.subcategories.join(" ")}`.toLowerCase()} href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h2>{category.name}</h2><p>{category.description}</p><span class="subcategory-preview">{category.subcategories.slice(0,4).join(" · ")}{category.subcategories.length>4?" · More":""}</span><span class="card-arrow" aria-hidden="true">↗</span></a>)}
+    </div>
+    <p class="empty-search" id="empty-search" hidden>No matching category yet. Try a broader term.</p>
+    <p class="directory-disclaimer">A category is a research area, not a product endorsement. Listings do not imply that products have been reviewed, tested, or ranked.</p>
+  </section>
+  <script>
+    const input = document.querySelector("#category-filter");
+    const cards = [...document.querySelectorAll("[data-search]")];
+    const status = document.querySelector("#search-status");
+    const empty = document.querySelector("#empty-search");
+    const filter = () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const match = !query || card.dataset.search.includes(query);
+        card.hidden = !match;
+        if (match) visible += 1;
+      }
+      status.textContent = query ? `${visible} matching categor${visible === 1 ? "y" : "ies"}` : `${visible} categories`;
+      empty.hidden = visible !== 0;
+    };
+    input.addEventListener("input", filter);
+    const params = new URLSearchParams(location.search);
+    if (params.has("q")) { input.value = params.get("q"); filter(); }
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "/" && !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)) {
+        event.preventDefault(); input.focus();
+      }
+    });
+  </script>
+</BaseLayout>
