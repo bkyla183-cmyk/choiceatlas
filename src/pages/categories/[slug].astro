@@ -11,8 +11,7 @@ const {category}=Astro.props;
     <h1>{category.name}</h1>
     <p class="category-lead">{category.description}</p>
     <div class="category-detail-rule"></div>
-    <h2>Explore topics</h2>
-    <ul class="topic-list">{category.subcategories.map((item)=><li><span>{item}</span><span aria-hidden="true">↗</span></li>)}</ul>
+    {category.groups ? category.groups.map((group)=><section class="topic-group"><div class="topic-group-heading"><h2>{group.label}</h2><span>{group.items.length} topics</span></div><ul class="topic-list">{group.items.map((item)=><li><span>{item}</span><span aria-hidden="true">↗</span></li>)}</ul></section>) : <><h2>Explore topics</h2><ul class="topic-list">{category.subcategories.map((item)=><li><span>{item}</span><span aria-hidden="true">↗</span></li>)}</ul></>}
     <aside class="research-note"><strong>Research status</strong><p>This category is part of the ChoiceAtlas research structure. Individual reviews and buying guides will be published only after source verification and editorial review. This page does not claim that products have been tested or ranked.</p></aside>
   </section>
 </BaseLayout>
