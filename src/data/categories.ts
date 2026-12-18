@@ -1,15 +1,42 @@
-export type Category = { slug: string; name: string; description: string; subcategories: string[] };
+export type CategoryGroup = { label: string; items: string[] };
+export type Category = { slug: string; name: string; description: string; subcategories: string[]; groups?: CategoryGroup[] };
+
 export const categories: Category[] = [
-{slug:"electronics",name:"Electronics",description:"Compare consumer electronics using verified specifications and dated market information.",subcategories:["Phones","Laptops","Tablets","Headphones","Cameras","TVs and monitors","Smart home"]},
-{slug:"home",name:"Home",description:"Research appliances, furniture, kitchen equipment, and household products.",subcategories:["Kitchen appliances","Cleaning","Furniture","Bedding","Lighting","Home improvement"]},
-{slug:"health-and-personal-care",name:"Health and Personal Care",description:"Evidence-conscious product information with careful handling of safety and manufacturer claims.",subcategories:["Personal care devices","Oral care","Grooming","Fitness equipment","Wellness accessories"]},
-{slug:"sports-and-outdoors",name:"Sports and Outdoors",description:"Compare equipment by intended activity, durability, fit, and documented specifications.",subcategories:["Camping","Hiking","Cycling","Fitness","Team sports","Water sports"]},
-{slug:"automotive",name:"Automotive",description:"Research vehicle accessories and maintenance products with compatibility clearly stated.",subcategories:["Car accessories","Maintenance tools","Dash cameras","Travel and storage"]},
-{slug:"baby-and-kids",name:"Baby and Kids",description:"Careful research prioritizing age suitability, safety notices, and manufacturer documentation.",subcategories:["Baby gear","Feeding","Nursery","Toys","School supplies"]},
-{slug:"fashion",name:"Fashion",description:"Compare apparel, footwear, bags, and accessories with attention to materials and sizing.",subcategories:["Clothing","Shoes","Bags","Watches","Accessories"]},
-{slug:"beauty",name:"Beauty",description:"Compare products using disclosed ingredients, use cases, and substantiated claims.",subcategories:["Skincare","Haircare","Makeup","Fragrance","Beauty tools"]},
-{slug:"office-and-productivity",name:"Office and Productivity",description:"Compare work and study tools by practical features and compatibility.",subcategories:["Office furniture","Keyboards and mice","Printers","Storage","Writing supplies"]},
-{slug:"toys-and-hobbies",name:"Toys and Hobbies",description:"Explore recreation products with transparent age, skill, and compatibility information.",subcategories:["Games","Crafts","Musical equipment","Collectibles","Outdoor play"]},
-{slug:"pet-supplies",name:"Pet Supplies",description:"Compare pet products by animal needs, size, materials, care, and manufacturer guidance.",subcategories:["Cat food","Cat litter","Cat furniture and trees","Cat toys","Cat carriers","Cat grooming","Cat health accessories","Cat feeding and water","Cat beds","Cat scratching","Cat collars and harnesses","Cat travel","Cat safety","Dog food","Dog treats","Dog beds","Dog crates and gates","Dog toys","Dog collars and harnesses","Dog leashes","Dog grooming","Dog feeding and water","Dog travel","Dog training","Dog safety"]}
+  { slug:"electronics", name:"Electronics", description:"Compare consumer electronics using verified specifications and dated market information.", subcategories:["Phones","Laptops","Tablets","Headphones","Cameras","TVs and monitors","Smart home"] },
+  { slug:"home", name:"Home", description:"Research appliances, furniture, kitchen equipment, and household products.", subcategories:["Kitchen appliances","Cleaning","Furniture","Bedding","Lighting","Home improvement"] },
+  { slug:"health-and-personal-care", name:"Health and Personal Care", description:"Evidence-conscious product information with careful handling of safety and manufacturer claims.", subcategories:["Personal care devices","Oral care","Grooming","Fitness equipment","Wellness accessories"] },
+  { slug:"sports-and-outdoors", name:"Sports and Outdoors", description:"Compare equipment by intended activity, durability, fit, and documented specifications.", subcategories:["Camping","Hiking","Cycling","Fitness","Team sports","Water sports"] },
+  { slug:"automotive", name:"Automotive", description:"Research vehicle accessories and maintenance products with compatibility clearly stated.", subcategories:["Car accessories","Maintenance tools","Dash cameras","Travel and storage"] },
+  { slug:"baby-and-kids", name:"Baby and Kids", description:"Careful research prioritizing age suitability, safety notices, and manufacturer documentation.", subcategories:["Baby gear","Feeding","Nursery","Toys","School supplies"] },
+  { slug:"fashion", name:"Fashion", description:"Compare apparel, footwear, bags, and accessories with attention to materials and sizing.", subcategories:["Clothing","Shoes","Bags","Watches","Accessories"] },
+  { slug:"beauty", name:"Beauty", description:"Compare products using disclosed ingredients, use cases, and substantiated claims.", subcategories:["Skincare","Haircare","Makeup","Fragrance","Beauty tools"] },
+  { slug:"office-and-productivity", name:"Office and Productivity", description:"Compare work and study tools by practical features and compatibility.", subcategories:["Office furniture","Keyboards and mice","Printers","Storage","Writing supplies"] },
+  { slug:"toys-and-hobbies", name:"Toys and Hobbies", description:"Explore recreation products with transparent age, skill, and compatibility information.", subcategories:["Games","Crafts","Musical equipment","Collectibles","Outdoor play"] },
+  {
+    slug:"pet-supplies", name:"Pet Supplies",
+    description:"Compare pet products by animal needs, size, materials, care, and manufacturer guidance.",
+    subcategories:["Cat food","Cat litter","Cat furniture and trees","Cat toys","Cat carriers","Cat grooming","Cat health accessories","Cat feeding and water","Cat beds","Cat scratching","Cat collars and harnesses","Cat travel","Cat safety","Dog food","Dog treats","Dog beds","Dog crates and gates","Dog toys","Dog collars and harnesses","Dog leashes","Dog grooming","Dog feeding and water","Dog travel","Dog training","Dog safety"],
+    groups:[
+      {label:"Cat supplies",items:["Cat food","Cat litter","Cat furniture and trees","Cat toys","Cat carriers","Cat grooming","Cat health accessories","Cat feeding and water","Cat beds","Cat scratching","Cat collars and harnesses","Cat travel","Cat safety"]},
+      {label:"Dog supplies",items:["Dog food","Dog treats","Dog beds","Dog crates and gates","Dog toys","Dog collars and harnesses","Dog leashes","Dog grooming","Dog feeding and water","Dog travel","Dog training","Dog safety"]}
+    ]
+  }
 ];
-export const getCategoryBySlug=(slug:string)=>categories.find((item)=>item.slug===slug);
+
+const categorySlugs = categories.map((category) => category.slug);
+if (new Set(categorySlugs).size !== categorySlugs.length) throw new Error("Duplicate category slug.");
+for (const category of categories) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(category.slug)) throw new Error(`Invalid category slug: ${category.slug}`);
+  if (!category.name.trim() || !category.description.trim() || category.subcategories.length === 0) throw new Error(`Incomplete category: ${category.slug}`);
+  if (new Set(category.subcategories.map((topic) => topic.toLowerCase())).size !== category.subcategories.length) throw new Error(`Duplicate topic in ${category.slug}`);
+  if (category.groups) {
+    const grouped = category.groups.flatMap((group) => group.items);
+    if (grouped.length !== category.subcategories.length || grouped.some((topic) => !category.subcategories.includes(topic)) ||
+        category.groups.some((group) => !group.label.trim() || group.items.length === 0)) throw new Error(`Category groups do not match topics: ${category.slug}`);
+  }
+}
+const pets = categories.find((category) => category.slug === "pet-supplies");
+if (!pets || pets.groups?.find((group) => group.label === "Cat supplies")?.items.length !== 13 ||
+    pets.groups?.find((group) => group.label === "Dog supplies")?.items.length !== 12) throw new Error("Pet taxonomy must retain 13 cat topics and 12 dog topics.");
+
+export const getCategoryBySlug = (slug: string) => categories.find((item) => item.slug === slug);
