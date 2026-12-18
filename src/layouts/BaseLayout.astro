@@ -14,6 +14,7 @@ const canonical=siteUrl?new URL(canonicalPath,siteUrl).toString():undefined;
     <meta name="description" content={description}/>
     <meta name="robots" content={indexable?"index,follow,max-image-preview:large":"noindex,follow"}/>
     <meta name="theme-color" content="#14243A"/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <meta name="color-scheme" content="light"/>
     <title>{title} | ChoiceAtlas</title>
     {canonical&&<link rel="canonical" href={canonical}/>}
