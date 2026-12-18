@@ -26,3 +26,5 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 @media(prefers-reduced-motion:reduce){.guide-card{transition:none}.guide-card:hover{transform:none}}
 
 .section-guides{background:#F4F7F8}.guide-promo{display:flex;align-items:center;justify-content:space-between;gap:2rem}.guide-promo>div{max-width:650px}.guide-promo h2{margin:.5rem 0;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.04em;color:var(--navy)}.guide-promo p{color:var(--muted)}.guide-promo .button{white-space:nowrap}@media(max-width:620px){.guide-promo{align-items:flex-start;flex-direction:column}}
+
+.product-hero-image{margin:1.5rem 0 2rem;padding:0}.product-hero-image img{display:block;width:100%;max-height:560px;aspect-ratio:4/3;object-fit:contain;background:#F4F6F7;border-radius:12px}.product-hero-image figcaption{margin-top:.5rem;color:var(--muted);font-size:.78rem}
