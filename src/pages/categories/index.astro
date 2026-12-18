@@ -1,0 +1,5 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import {categories} from "../../data/categories";
+---
+<BaseLayout title="Product Categories" description="Browse ChoiceAtlas product research categories." canonicalPath="/categories/"><section class="container prose"><span class="eyebrow">Explore ChoiceAtlas</span><h1>Product categories</h1><p>Browse the areas we are organizing for future research. A category listing is not an endorsement or a claim that every product has been reviewed.</p><div class="category-grid">{categories.map((category)=><a class="category-card" href={`/categories/${category.slug}/`}><h3>{category.name}</h3><p>{category.description}</p></a>)}</div></section></BaseLayout>
