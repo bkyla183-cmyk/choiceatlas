@@ -1,6 +1,49 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {categories} from "../data/categories";
-const description="Make confident buying decisions with transparent product research, useful comparisons, and evidence-led editorial standards.";
+const description="Make more confident buying decisions with clear product research, useful comparisons, and transparent evidence standards.";
 ---
-<BaseLayout title="Smarter Choices. Better Buys." description={description} canonicalPath="/"><section class="hero"><div class="container"><span class="eyebrow">Research before you choose</span><h1>Find the right product. Understand why it fits.</h1><p>ChoiceAtlas is being built to make product research clearer: useful comparisons, transparent criteria, and information you can verify before you buy.</p><div class="hero-actions"><a class="button" href="/categories/">Explore categories</a><a class="button secondary" href="/editorial-standards/">How we evaluate</a></div></div></section><section class="section"><div class="container"><div class="section-heading"><span class="eyebrow">Explore</span><h2>Research by category</h2><p>Our category structure is taking shape. Guides and comparisons will be published only when information can be checked and editorial value is clear.</p></div><div class="category-grid">{categories.map((category)=><a class="category-card" href={`/categories/${category.slug}/`}><h3>{category.name}</h3><p>{category.description}</p></a>)}</div></div></section><section class="section"><div class="container"><div class="section-heading"><span class="eyebrow">Our promise</span><h2>Useful information, not invented certainty.</h2><p>Trust depends on showing how a recommendation was reached and where evidence has limits.</p></div><div class="principles"><article class="principle"><h3>Evidence first</h3><p>Specifications, claims, prices, and availability need traceable sources and relevant dates.</p></article><article class="principle"><h3>Clear criteria</h3><p>Comparisons explain what matters, how products differ, and who each option may suit.</p></article><article class="principle"><h3>Commercial transparency</h3><p>Affiliate relationships are disclosed and kept separate from editorial judgment.</p></article></div></div></section></BaseLayout>
+<BaseLayout title="Smarter Choices. Better Buys." description={description} canonicalPath="/">
+  <section class="hero hero-home">
+    <div class="container hero-layout">
+      <div class="hero-copy">
+        <span class="eyebrow">Independent product research</span>
+        <h1>Buy with clarity.<br/><span class="hero-highlight">Choose with confidence.</span></h1>
+        <p>Less guesswork, more useful evidence. Explore product categories, understand the trade-offs, and see what is known — and what still needs checking.</p>
+        <form class="hero-search" action="/categories/" method="get" role="search">
+          <label class="sr-only" for="category-search-home">Search product categories</label>
+          <input id="category-search-home" type="search" name="q" placeholder="What are you looking for? e.g. headphones, cat trees…" autocomplete="off"/>
+          <button type="submit" aria-label="Search categories">Explore</button>
+        </form>
+        <div class="hero-actions">
+          <a class="text-link-light" href="/categories/">Browse all categories <span aria-hidden="true">→</span></a>
+          <a class="text-link-light" href="/editorial-standards/">How our research works</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="ChoiceAtlas research principles">
+        <div class="panel-top"><span class="panel-dot"></span><span>THE CHOICEATLAS APPROACH</span></div>
+        <div class="panel-statement"><span class="panel-number">01</span><div><strong>Evidence over hype</strong><p>Claims linked to sources, not guesswork.</p></div></div>
+        <div class="panel-statement"><span class="panel-number">02</span><div><strong>Trade-offs made clear</strong><p>Understand what matters for your needs.</p></div></div>
+        <div class="panel-statement"><span class="panel-number">03</span><div><strong>Commercial clarity</strong><p>Editorial judgment stays independent.</p></div></div>
+        <div class="panel-foot">SMARTER CHOICES. BETTER BUYS.</div>
+      </div>
+    </div>
+  </section>
+  <section class="section section-categories">
+    <div class="container">
+      <div class="section-heading section-heading-row"><div><span class="eyebrow">Find your category</span><h2>Start with what you need.</h2></div><a class="section-link" href="/categories/">All categories <span aria-hidden="true">→</span></a></div>
+      <div class="category-grid home-category-grid">
+        {categories.map((category,index)=><a class="category-card home-category-card" href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h3>{category.name}</h3><p>{category.description}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="section section-method">
+    <div class="container method-layout">
+      <div><span class="eyebrow">Built around trust</span><h2>Not every product needs a perfect score. Every recommendation needs a reason.</h2></div>
+      <div class="method-copy"><p>We distinguish manufacturer specifications from independent evidence, desk research from hands-on testing, and product facts from retailer offers.</p><a class="button" href="/editorial-standards/">Read our editorial standards</a></div>
+    </div>
+  </section>
+  <section class="section section-note">
+    <div class="container note-inner"><div><span class="eyebrow">A work in progress</span><h2>Research first. Recommendations when they are ready.</h2><p>ChoiceAtlas is being built. Category pages organize the research ahead; they are not claims that products have already been reviewed, tested, or ranked.</p></div><a class="button secondary-dark" href="/about/">About ChoiceAtlas</a></div>
+  </section>
+</BaseLayout>
