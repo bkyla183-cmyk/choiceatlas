@@ -30,7 +30,7 @@ npm run preview
 - `src/pages/`: public routes
 - `src/layouts/`: shared layout and metadata
 - `src/data/categories.ts`: navigational taxonomy
-- `src/data/catalog.ts`: evidence-first product and merchant-offer contracts
+- `src/data/catalog.ts`: evidence-first product and merchant-offer contracts, freshness gates, and image-rights metadata
 - `src/data/comparisons.ts`: evidence-gated comparison records
 - `src/pages/products/[slug].astro` and `src/pages/compare/[slug].astro`: static research page templates
 - `src/styles/`: responsive design system
