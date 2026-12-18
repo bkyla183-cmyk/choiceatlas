@@ -1,0 +1,23 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { products, isPublishableProduct } from "../../data/catalog";
+export function getStaticPaths() {
+  return products.filter(isPublishableProduct).map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+const updated = new Date(product.lastVerifiedAt);
+---
+<BaseLayout title={`${product.brand} ${product.name}`} description={product.summary} canonicalPath={`/products/${product.slug}/`}>
+  <article class="container prose product-detail">
+    <a class="back-link" href={`/categories/${product.categorySlug}/`}>← Back to category</a>
+    <span class="eyebrow">Product research</span>
+    <h1>{product.brand} {product.name}</h1>
+    {product.model && <p class="product-model">Model: {product.model}</p>}
+    <p class="category-lead">{product.summary}</p>
+    <div class="product-meta"><span>Evidence checked</span><time datetime={updated.toISOString()}>{updated.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}</time></div>
+    {product.handsOnTest && <aside class="research-note"><strong>Hands-on testing record</strong><p>Tested by {product.handsOnTest.testedBy} on {product.handsOnTest.testedAt}. Method: <a href={product.handsOnTest.methodUrl} rel="nofollow">testing methodology</a>{product.handsOnTest.duration ? ` · Duration: ${product.handsOnTest.duration}` : ""}.</p></aside>}
+    {product.editorialVerdict && <section><h2>Editorial assessment</h2><p>{product.editorialVerdict}</p></section>}
+    {product.score && <section><h2>How the score is built</h2><p>Methodology version: {product.score.methodologyVersion}. Score: {product.score.value} / {product.score.scale}.</p><ul>{product.score.criteria.map((criterion)=><li><strong>{criterion.name}</strong>: {criterion.value} · Weight: {criterion.weight}% — {criterion.evidence}</li>)}</ul></section>}
+    <section><h2>Sources and verification</h2><ul class="source-list">{product.sources.map((source)=><li><a href={source.url} rel="nofollow noopener noreferrer">{source.publisher}</a> · {source.evidenceType} · checked {source.checkedAt}{source.market ? ` · ${source.market}` : ""}</li>)}</ul></section>
+  </article>
+</BaseLayout>
