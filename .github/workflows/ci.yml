@@ -31,3 +31,5 @@ jobs:
         run: npm run check
       - name: Production build
         run: npm run build
+      - name: Verify generated HTML and local references
+        run: npm run verify:build
