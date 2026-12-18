@@ -31,6 +31,8 @@ npm run preview
 - `src/layouts/`: shared layout and metadata
 - `src/data/categories.ts`: navigational taxonomy
 - `src/data/catalog.ts`: evidence-first product and merchant-offer contracts
+- `src/data/comparisons.ts`: evidence-gated comparison records
+- `src/pages/products/[slug].astro` and `src/pages/compare/[slug].astro`: static research page templates
 - `src/styles/`: responsive design system
 - `docs/`: architecture and editorial standards
 - `.github/workflows/ci.yml`: automated checks on pushes and pull requests
