@@ -12,6 +12,7 @@ const updated = new Date(product.lastVerifiedAt);
     <a class="back-link" href={`/categories/${product.categorySlug}/`}>← Back to category</a>
     <span class="eyebrow">Product research</span>
     <h1>{product.brand} {product.name}</h1>
+    <figure class="product-hero-image"><img src={product.images[0].src} alt={product.images[0].alt} width="1200" height="900" loading="eager" decoding="async"/><figcaption>Image source: <a href={product.images[0].sourceUrl} rel="nofollow noopener noreferrer">view original source</a> · Usage rights: {product.images[0].usageRights}</figcaption></figure>
     {product.model && <p class="product-model">Model: {product.model}</p>}
     <p class="category-lead">{product.summary}</p>
     <div class="product-meta"><span>Evidence checked</span><time datetime={updated.toISOString()}>{updated.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}</time></div>
