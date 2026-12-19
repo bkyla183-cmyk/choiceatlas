@@ -19,7 +19,9 @@ export type ProductRecord = {
   status: "draft" | "desk-researched" | "hands-on-tested" | "published";
   sources: EvidenceSource[]; lastVerifiedAt: string; images: ProductImage[];
   handsOnTest?: { testedBy: string; testedAt: string; methodUrl: string; duration?: string };
-  editorialVerdict?: string;
+  editorialVerdict: string;
+  strengths: string[];
+  limitations: string[];
   score?: { value: number; scale: number; methodologyVersion: string;
     criteria: { name: string; value: number; weight: number; evidence: string }[] };
 };
@@ -57,7 +59,10 @@ export function isPublishableProduct(product: ProductRecord, now = Date.now()): 
       !product.name.trim() || !product.brand.trim() ||
       !categories.some((category) => category.slug === product.categorySlug)) return false;
   if (!product.summary.trim() || !isRecentDate(product.lastVerifiedAt, 365 * 24 * 60 * 60_000, now) ||
-      product.sources.length === 0 || product.images.length === 0) return false;
+      !product.editorialVerdict.trim() || product.strengths.length < 2 || product.limitations.length < 1 ||
+      product.sources.length < 2 || new Set(product.sources.map((source) => source.publisher.trim().toLowerCase())).size < 2 ||
+      !product.sources.some((source) => ["independent-review", "regulatory", "hands-on"].includes(source.evidenceType)) ||
+      product.images.length === 0) return false;
   if (product.sources.some((source) => !source.publisher.trim() ||
       !isRecentDate(source.checkedAt, 365 * 24 * 60 * 60_000, now) || !isHttpsUrl(source.url))) return false;
   if (product.images.some((image) => !image.alt.trim() ||
