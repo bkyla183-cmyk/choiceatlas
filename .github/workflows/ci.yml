@@ -18,6 +18,9 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Reserved .example origin is a CI fixture, not a purchased or production domain.
+    env:
+      PUBLIC_SITE_URL: https://choiceatlas.example
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -33,7 +36,5 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
-        env:
-          PUBLIC_SITE_URL: https://choiceatlas.example
       - name: Verify generated HTML and local references
         run: npm run verify:build
