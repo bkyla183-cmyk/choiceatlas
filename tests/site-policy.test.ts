@@ -126,7 +126,7 @@ test("pet buying guides cite authoritative food and travel references", async ()
   for (const guide of [cats, dogs]) {
     assert.match(guide, /fda\.gov\/animal-veterinary/);
     assert.match(guide, /avma\.org\/resources-tools/);
-    assert.match(guide, /Local labelling, registration, and import requirements may differ/i);
+    assert.match(guide, /Rules and product standards differ by country/i);
   }
 });
 
