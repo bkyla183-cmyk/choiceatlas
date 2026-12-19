@@ -19,7 +19,8 @@ export const GET: APIRoute = ({ site }) => {
     { path: "/guides/" },
     { path: "/guides/how-to-compare-products/" },
     { path: "/about/" },
-    { path: "/editorial-standards/" }
+    { path: "/editorial-standards/" },
+    { path: "/affiliate-disclosure/" }
   ];
 
   for (const product of products.filter(isPublishableProduct)) {
