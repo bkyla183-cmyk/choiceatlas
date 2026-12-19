@@ -59,8 +59,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .footer-links a{color:#D7E0E7;font-size:.9rem;text-decoration:none}
 .footer-links a:hover{color:#E6C88D}
 .footer-note{grid-column:1/-1;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.15);color:#B8C5CF;font-size:.82rem}
-@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column;justify-content:center;gap:.65rem;padding-block:.8rem}.site-header nav{justify-content:flex-start;gap:.6rem 1rem}.site-header nav a{font-size:.83rem}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:1fr}.footer-note{grid-column:auto}}
-@media(max-width:520px){.container{width:min(100% - 2rem,1160px)}.category-grid{grid-template-columns:1fr}.section{padding-block:3rem}}
+@media(max-width:760px){.home-guides-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-inner{align-items:flex-start;flex-direction:column;justify-content:center;gap:.65rem;padding-block:.8rem}.site-header nav{justify-content:flex-start;gap:.6rem 1rem}.site-header nav a{font-size:.83rem}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-grid{grid-template-columns:1fr}.footer-note{grid-column:auto}}
+@media(max-width:520px){.home-guides-grid{grid-template-columns:1fr}.container{width:min(100% - 2rem,1160px)}.category-grid{grid-template-columns:1fr}.section{padding-block:3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
 /* ChoiceAtlas design system extensions */
@@ -180,7 +180,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 .editorial-light p{color:var(--muted)}
 .button-gold{border-color:var(--gold);background:var(--gold);color:var(--navy)}
 .button-gold:hover{border-color:#E4BF7C;background:#E4BF7C;color:var(--navy)}
-.home-comparisons{background:#F7F9FA}
+.home-guides-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.home-guides-grid .guide-card{margin-top:0;padding:1.35rem;background:#fff}.home-guides-grid .guide-card h3{margin:.6rem 0;color:var(--navy);font-size:1.18rem;line-height:1.25}.home-guides-grid .guide-card p{font-size:.92rem}.home-comparisons{background:#F7F9FA}
 .comparison-coming{display:flex;align-items:center;gap:1.2rem;padding:1.35rem 1.5rem;border:1px solid var(--line);border-radius:12px;background:#fff}
 .coming-icon{display:grid;place-items:center;flex:0 0 3rem;height:3rem;border-radius:10px;background:var(--teal-soft);color:var(--teal);font-size:1.8rem}
 .comparison-coming>div{flex:1}.comparison-coming strong{color:var(--navy)}
