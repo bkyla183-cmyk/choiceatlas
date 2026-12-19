@@ -15,7 +15,7 @@ Official documentation:
 - Cloudflare Pages limits: https://developers.cloudflare.com/pages/platform/limits/
 - Cloudflare Pages pricing for Functions and static assets: https://developers.cloudflare.com/pages/functions/pricing/
 
-The current project is far below the published file and build limits. Avoid adding Pages Functions unless a real requirement appears; the current static architecture does not need them.
+The current project is far below the published file and build limits. Avoid adding Pages Functions unless a real requirement appears; the current static architecture does not need them. The repository includes a Cloudflare-compatible `public/_headers` file for frame restrictions, browser feature restrictions, and noindex rules on Pages preview hostnames. Cloudflare's default `nosniff`, referrer, ETag, and static-cache behavior is retained; do not add custom cache rules without a measured need.
 
 ## Why not GitHub Pages for the affiliate website?
 
