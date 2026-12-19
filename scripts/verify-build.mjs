@@ -31,6 +31,7 @@ const failures = [];
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
+  if (!/<html\\b[^>]*\\blang=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing document language`);
   if (!/<title>\s*[^<]+<\/title>/i.test(html)) failures.push(`${relative}: missing title`);
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing meta description`);
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
