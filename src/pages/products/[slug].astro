@@ -7,7 +7,7 @@ export function getStaticPaths() {
 }
 const { product } = Astro.props;
 const updated = new Date(product.lastVerifiedAt);
-const allowedMerchantHosts = (process.env.MERCHANT_HOST_ALLOWLIST ?? "").split(",").map((host) => host.trim()).filter(Boolean);
+const allowedMerchantHosts = (import.meta.env.PUBLIC_MERCHANT_HOSTS ?? "").split(",").map((host) => host.trim()).filter(Boolean);
 const offers = getApprovedOffersForProduct(product.id, allowedMerchantHosts);
 const marketByCode = new Map(markets.map((market) => [market.code, market]));
 ---
