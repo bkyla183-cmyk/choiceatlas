@@ -1,9 +1,9 @@
 ---
 import "../styles/global.css";
-interface Props { title:string; description:string; canonicalPath?:string; indexable?:boolean }
+interface Props { title:string; description:string; canonicalPath?:string|null; indexable?:boolean }
 const {title,description,canonicalPath=Astro.url.pathname,indexable=true}=Astro.props;
 const siteUrl=Astro.site?.toString().replace(/\/$/,"");
-const canonical=siteUrl?new URL(canonicalPath,siteUrl).toString():undefined;
+const canonical=siteUrl&&canonicalPath?new URL(canonicalPath,siteUrl).toString():undefined;
 const websiteSchema=siteUrl?JSON.stringify({
   "@context":"https://schema.org",
   "@type":"WebSite",
