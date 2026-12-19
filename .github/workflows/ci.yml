@@ -33,5 +33,7 @@ jobs:
         run: npm test
       - name: Production build
         run: npm run build
+        env:
+          PUBLIC_SITE_URL: https://choiceatlas.example
       - name: Verify generated HTML and local references
         run: npm run verify:build
