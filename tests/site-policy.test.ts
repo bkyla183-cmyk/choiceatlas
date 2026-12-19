@@ -212,3 +212,16 @@ test("editorial evidence links remain crawlable while merchant links retain spon
   assert.match(comparison, /criterion\.evidence\[product\.id\]\} rel="noopener noreferrer"/);
   assert.match(comparison, /source\.url\} rel="noopener noreferrer"/);
 });
+
+test("cross-category buying guides are linked from the hub, comparison framework, and sitemap", async () => {
+  const [hub, compare, sitemap] = await Promise.all([
+    read("../src/pages/guides/index.astro"),
+    read("../src/pages/guides/how-to-compare-products.astro"),
+    read("../src/pages/sitemap.xml.ts")
+  ]);
+  for (const slug of ["how-to-evaluate-product-reviews","how-to-compare-warranties-and-returns","how-to-check-product-recalls","how-to-compare-total-cost-of-ownership"]) {
+    assert.ok(hub.includes(slug), slug + " missing from guide hub");
+    assert.ok(compare.includes(slug), slug + " missing from comparison guide links");
+    assert.ok(sitemap.includes(slug), slug + " missing from sitemap");
+  }
+});
