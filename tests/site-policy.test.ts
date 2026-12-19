@@ -43,3 +43,18 @@ test("public-facing search copy matches the implemented category search", async 
   assert.match(home, /Search categories or topics/);
   assert.match(directory, /Search categories and topics/);
 });
+
+test("shared layout publishes useful search metadata and accessibility defaults", async () => {
+  const [layout, styles] = await Promise.all([
+    read("../src/layouts/BaseLayout.astro"),
+    read("../src/styles/global.css")
+  ]);
+  assert.match(layout, /"@type":"SearchAction"/);
+  assert.match(layout, /query-input/);
+  assert.match(layout, /og:locale/);
+  assert.match(layout, /twitter:description/);
+  assert.match(layout, /Skip to content/);
+  assert.match(styles, /--muted:#59697A/);
+  assert.match(styles, /:focus-visible/);
+  assert.match(styles, /@media print/);
+});
