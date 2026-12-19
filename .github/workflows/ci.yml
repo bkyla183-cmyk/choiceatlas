@@ -29,6 +29,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Astro type and content checks
         run: npm run check
+      - name: Data and publication gate tests
+        run: npm test
       - name: Production build
         run: npm run build
       - name: Verify generated HTML and local references
