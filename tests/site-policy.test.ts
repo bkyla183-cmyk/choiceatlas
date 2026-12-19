@@ -187,3 +187,17 @@ test("pet food label guide is discoverable and uses FDA and AAFCO primary refere
   assert.match(guide, /does not itself test, approve, or certify individual pet foods/i);
   assert.match(guide, /Rules and product standards differ by country/i);
 });
+
+test("homepage features crawlable links to new editorial guides and keeps one consistent brand mark", async () => {
+  const [home, layout, styles] = await Promise.all([
+    read("../src/pages/index.astro"),
+    read("../src/layouts/BaseLayout.astro"),
+    read("../src/styles/global.css")
+  ]);
+  assert.match(home, /New buying guides/);
+  assert.match(home, /href="\/guides\/how-to-choose-cat-litter\//);
+  assert.match(home, /href="\/guides\/how-to-read-pet-food-labels\//);
+  assert.match(home, /href="\/guides\/how-to-choose-dog-car-safety\//);
+  assert.equal((layout.match(/viewBox="0 0 32 32"/g) ?? []).length, 2);
+  assert.match(styles, /\.home-guides-grid\{grid-template-columns:1fr\}/);
+});
