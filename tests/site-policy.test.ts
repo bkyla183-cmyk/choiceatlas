@@ -257,3 +257,13 @@ test("affiliate disclosure links to official endorsement guidance and remains ma
   assert.match(disclosure, /Requirements differ by country/i);
   assert.match(disclosure, /does not imply that any affiliate program or merchant partnership is currently active/i);
 });
+
+test("Cloudflare static headers harden the site and keep preview hosts out of search", async () => {
+  const headers = await read("../public/_headers");
+  assert.match(headers, /X-Frame-Options: DENY/);
+  assert.match(headers, /Permissions-Policy: camera=\(\), microphone=\(\), geolocation=\(\)/);
+  assert.match(headers, /https:\/\/:project\.pages\.dev\/\*/);
+  assert.match(headers, /https:\/\/:version\.:project\.pages\.dev\/\*/);
+  assert.match(headers, /X-Robots-Tag: noindex/);
+  assert.doesNotMatch(headers, /Strict-Transport-Security/);
+});
