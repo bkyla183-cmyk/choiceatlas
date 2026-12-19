@@ -4,7 +4,7 @@ This checklist is intentionally separate from public-facing policy pages. Do not
 
 ## 1. Production identity and infrastructure
 - [ ] Choose and register the production domain.
-- [ ] Configure the final hosting provider and production deployment target.
+- [ ] Confirm the hosting provider and configure the production deployment target. Current researched recommendation: Cloudflare Pages Free; see `docs/hosting-decision.md`. This is not yet connected or deployed.
 - [ ] Set `PUBLIC_SITE_URL` to the purchased canonical HTTPS origin in the production host and verify redirects to one preferred host. CI currently uses `https://choiceatlas.example` only as a reserved test fixture; it is not a live domain.
 - [ ] Verify TLS, HSTS policy at the host, compression, cache headers, 404 handling, and trailing-slash redirects.
 - [ ] Verify production `/robots.txt` and `/sitemap.xml`; submit the sitemap to search tools only after the public site is ready.
@@ -54,7 +54,7 @@ This checklist is intentionally separate from public-facing policy pages. Do not
 - [ ] Keep a rollback point and record the release commit.
 
 ## Current known blockers
-- The domain and production host have not been selected/configured.
+- The domain has not been purchased and the recommended Cloudflare Pages host has not been connected or configured.
 - The privacy page is explicitly a pre-launch draft and is noindex.
 - The contact page has no verified monitored channel and is noindex.
 - Product, comparison, and merchant-offer datasets are intentionally empty. No market or affiliate programme is active.
