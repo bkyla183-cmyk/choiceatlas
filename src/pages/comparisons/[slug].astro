@@ -8,7 +8,6 @@ export function getStaticPaths() {
   }));
 }
 const { comparison } = Astro.props;
-const productById = new Map(comparison.comparedProducts.map((product) => [product.id, product]));
 ---
 <BaseLayout title={comparison.title} description={comparison.introduction} canonicalPath={`/comparisons/${comparison.slug}/`}>
   <article class="container prose comparison-detail">
