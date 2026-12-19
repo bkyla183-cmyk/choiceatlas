@@ -93,6 +93,7 @@ export function getApprovedOffer(
   const matchingOffers = merchantOffers.filter((item) => item.id === offerId);
   if (matchingOffers.length !== 1) return undefined;
   const offer = matchingOffers[0];
+  if (!getPublishableProducts(now).some((product) => product.id === offer.productId)) return undefined;
   const market = markets.find((item) => item.code === offer.market && item.status === "enabled");
   if (!offer || !market || offer.status !== "approved" || !offer.approvedAt ||
       !isRecentDate(offer.approvedAt, 365 * 24 * 60 * 60_000, now) ||
