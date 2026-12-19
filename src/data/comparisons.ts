@@ -1,4 +1,4 @@
-import { isPublishableProduct, products, type EvidenceSource } from "./catalog";
+import { getPublishableProducts, type EvidenceSource } from "./catalog";
 
 export type ComparisonCriterion = {
   name: string;
@@ -43,7 +43,7 @@ export function getPublishableComparisons() {
         new Set(comparison.productIds).size !== comparison.productIds.length ||
         comparison.criteria.length === 0 || comparison.sources.length === 0) return [];
     const comparedProducts = comparison.productIds.map((id) =>
-      products.find((product) => product.id === id && isPublishableProduct(product))
+      getPublishableProducts().find((product) => product.id === id)
     );
     if (comparedProducts.some((product) => !product)) return [];
     const validCriteria = comparison.criteria.every((criterion) =>
