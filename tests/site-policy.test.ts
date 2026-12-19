@@ -201,3 +201,14 @@ test("homepage features crawlable links to new editorial guides and keeps one co
   assert.equal((layout.match(/viewBox="0 0 32 32"/g) ?? []).length, 2);
   assert.match(styles, /\.home-guides-grid\{grid-template-columns:1fr\}/);
 });
+
+test("editorial evidence links remain crawlable while merchant links retain sponsored attributes", async () => {
+  const [product, comparison] = await Promise.all([
+    read("../src/pages/products/[slug].astro"),
+    read("../src/pages/compare/[slug].astro")
+  ]);
+  assert.match(product, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(product, /source\.url\} rel="noopener noreferrer"/);
+  assert.match(comparison, /criterion\.evidence\[product\.id\]\} rel="noopener noreferrer"/);
+  assert.match(comparison, /source\.url\} rel="noopener noreferrer"/);
+});
