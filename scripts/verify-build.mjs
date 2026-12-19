@@ -29,12 +29,14 @@ if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/.");
 
 const failures = [];
 const expectedOrigin = "https://choiceatlas.example";
+const sitemapLocations = new Set();
 for (const name of ["sitemap.xml", "robots.txt"]) {
   try {
     const content = await readFile(path.join(root, name), "utf8");
     if (name === "sitemap.xml") {
       if (!/<urlset\b/i.test(content)) failures.push("sitemap.xml: missing urlset root");
       const locations = [...content.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(([, value]) => value);
+      for (const location of locations) sitemapLocations.add(location);
       if (locations.length === 0) failures.push("sitemap.xml: no URLs found");
       if (new Set(locations).size !== locations.length) failures.push("sitemap.xml: duplicate locations");
       for (const location of locations) {
@@ -66,6 +68,14 @@ for (const file of htmlFiles) {
     } catch { failures.push(relative + ": invalid canonical URL " + href); }
   }
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing meta description`);
+  const robotsMeta = html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i);
+  if (!robotsMeta) failures.push(`${relative}: missing robots meta directive`);
+  else if (relative !== "404.html" && canonicalLinks.length === 1) {
+    const canonicalUrl = canonicalLinks[0][1];
+    const isNoindex = /\bnoindex\b/i.test(robotsMeta[1]);
+    if (isNoindex && sitemapLocations.has(canonicalUrl)) failures.push(`${relative}: noindex page is included in sitemap`);
+    if (!isNoindex && !sitemapLocations.has(canonicalUrl)) failures.push(`${relative}: indexable page is missing from sitemap`);
+  }
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
   if (h1Count !== 1) failures.push(`${relative}: expected exactly one H1, found ${h1Count}`);
   const images = [...html.matchAll(/<img\b([^>]*)>/gi)];
