@@ -166,3 +166,16 @@ test("new cat litter and dog vehicle-safety guides are original, linked, and sit
   assert.match(dogs, /American Veterinary Medical Association/);
   assert.match(dogs, /crash-testing claims/);
 });
+
+test("pet food label guide is discoverable and uses FDA and AAFCO primary references", async () => {
+  const [hub, sitemap, guide] = await Promise.all([
+    read("../src/pages/guides/index.astro"),
+    read("../src/pages/sitemap.xml.ts"),
+    read("../src/pages/guides/how-to-read-pet-food-labels.astro")
+  ]);
+  assert.ok(hub.includes("how-to-read-pet-food-labels"));
+  assert.ok(sitemap.includes("how-to-read-pet-food-labels"));
+  assert.match(guide, /fda\.gov\/animal-veterinary/);
+  assert.match(guide, /aafco\.org/);
+  assert.match(guide, /Rules and product standards differ by country/i);
+});
