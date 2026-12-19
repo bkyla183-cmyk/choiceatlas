@@ -95,6 +95,11 @@ test("merchant approval requires an enabled market, fresh timestamps and exact a
     assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now), undefined);
     product.status = "published";
     assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now)?.id, offer.id);
+    offer.availability = "out-of-stock";
+    assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now), undefined);
+    offer.availability = "unknown";
+    assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now), undefined);
+    offer.availability = "in-stock";
     assert.equal(getApprovedOffer(offer.id, ["example.com"], now), undefined);
     const duplicate = { ...offer, productId: "another-product" };
     merchantOffers.push(duplicate);
