@@ -15,6 +15,7 @@ export const GET: APIRoute = ({ site }) => {
   const pages: Array<{ path: string; lastmod?: string }> = [
     { path: "/" },
     { path: "/categories/" },
+    { path: "/comparisons/" },
     { path: "/guides/" },
     { path: "/guides/how-to-compare-products/", lastmod: "2026-12-19" },
     { path: "/about/" },
@@ -25,7 +26,7 @@ export const GET: APIRoute = ({ site }) => {
     pages.push({ path: `/products/${product.slug}/`, lastmod: product.lastVerifiedAt });
   }
   for (const comparison of getPublishableComparisons()) {
-    pages.push({ path: `/compare/${comparison.slug}/`, lastmod: comparison.updatedAt });
+    pages.push({ path: `/comparisons/${comparison.slug}/`, lastmod: comparison.updatedAt });
   }
 
   const entries = pages.map(({ path, lastmod }) =>
