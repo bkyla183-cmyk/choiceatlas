@@ -36,6 +36,16 @@ for (const file of htmlFiles) {
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing meta description`);
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
   if (h1Count !== 1) failures.push(`${relative}: expected exactly one H1, found ${h1Count}`);
+  const images = [...html.matchAll(/<img\\b([^>]*)>/gi)];
+  for (const [, attributes] of images) {
+    if (!/\\balt=["'][^"']*["']/i.test(attributes)) failures.push(`${relative}: image missing alt text`);
+  }
+  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/gi)].map(([, id]) => id);
+  const seenIds = new Set();
+  for (const id of ids) {
+    if (seenIds.has(id)) failures.push(`${relative}: duplicate id ${id}`);
+    seenIds.add(id);
+  }
 
   const refs = [...html.matchAll(/\b(?:href|src|action|poster)=["']([^"']+)["']/gi)];
   for (const [, raw] of refs) {
