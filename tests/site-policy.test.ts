@@ -36,7 +36,7 @@ test("editorial standards explain testing and prevent commercial influence on ra
 });
 
 test("public-facing search copy matches the implemented category search", async () => {
-  const [home, directory, productTemplate] = await Promise.all([
+  const [home, directory] = await Promise.all([
     read("../src/pages/index.astro"),
     read("../src/pages/categories/index.astro"),
   ]);
