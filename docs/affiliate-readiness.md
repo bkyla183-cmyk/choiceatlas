@@ -46,3 +46,7 @@ Before applying:
 7. Keep affiliate links disabled until the programme and individual advertiser approvals are confirmed.
 
 No application, payment, subscription, or affiliate account change is authorized by this document.
+
+
+## Editorial inventory note
+The repository now contains ten original buying-guide routes covering pet-care decisions and cross-category shopping skills. They remain source-controlled pre-launch content until a production site is deployed and the final editorial and legal checks are completed. Ten guides do not guarantee acceptance by any affiliate programme.
