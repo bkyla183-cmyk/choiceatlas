@@ -23,8 +23,11 @@ npm install
 npm run dev
 npm run check
 npm run build
+npm run verify:build
 npm run preview
 ```
+
+Set `PUBLIC_SITE_URL` to the canonical HTTPS origin before building so canonical URLs and the sitemap are generated consistently. CI uses `https://choiceatlas.example` as a reserved test fixture only; never use that fixture as a live production URL.
 
 ## Structure
 - `src/pages/`: public routes
