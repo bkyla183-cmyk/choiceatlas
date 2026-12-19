@@ -42,7 +42,9 @@ This checklist is intentionally separate from public-facing policy pages. Do not
 - [ ] Test every approved redirect and disclosure. Keep all markets disabled until each market's legal and merchant coverage is verified.
 
 ## 6. Technical release checks
+- [ ] Generate and commit the npm lockfile from a clean Node.js 22 environment; review the resolved dependency tree and switch CI to `npm ci` only after the lockfile is committed.
 - [ ] Run `npm run check`, `npm test`, `npm run build`, and `npm run verify:build` on the release commit.
+- [ ] Confirm every indexable page has one unique title and canonical URL and appears in the sitemap; confirm every noindex route is excluded.
 - [ ] Test all routes and internal links in the deployed production build.
 - [ ] Test mobile widths, keyboard-only navigation, focus visibility, screen-reader labels, reduced motion, and contrast.
 - [ ] Validate canonical URLs, robots directives, sitemap entries, structured data, Open Graph metadata, and 404 responses.
