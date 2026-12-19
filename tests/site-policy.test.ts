@@ -107,3 +107,13 @@ test("thin category detail pages and the 404 route stay out of the index and sit
   assert.doesNotMatch(sitemap, /path:\s*["']\/404\//);
   assert.match(notFound, /indexable=\{false\}/);
 });
+
+test("production verifier enforces SEO indexability and sitemap consistency", async () => {
+  const verifier = await read("../scripts/verify-build.mjs");
+  assert.match(verifier, /missing robots meta directive/);
+  assert.match(verifier, /noindex page is included in sitemap/);
+  assert.match(verifier, /indexable page is missing from sitemap/);
+  assert.match(verifier, /duplicate canonical URL/);
+  assert.match(verifier, /duplicate title/);
+  assert.match(verifier, /404\.html: must be noindex/);
+});
