@@ -110,3 +110,15 @@ export function getApprovedOffersForProduct(
     offer.productId === productId && getApprovedOffer(offer.id, allowedHosts, now) !== undefined
   );
 }
+
+/** Fail closed when duplicate IDs or slugs could create ambiguous static routes. */
+export function getPublishableProducts(now = Date.now()): ProductRecord[] {
+  const valid = products.filter((product) => isPublishableProduct(product, now));
+  const idCounts = new Map<string, number>();
+  const slugCounts = new Map<string, number>();
+  for (const product of valid) {
+    idCounts.set(product.id, (idCounts.get(product.id) ?? 0) + 1);
+    slugCounts.set(product.slug, (slugCounts.get(product.slug) ?? 0) + 1);
+  }
+  return valid.filter((product) => idCounts.get(product.id) === 1 && slugCounts.get(product.slug) === 1);
+}
