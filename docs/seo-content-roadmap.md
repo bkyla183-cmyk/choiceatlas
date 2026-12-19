@@ -60,6 +60,10 @@ Every new guide should link to its parent guide hub, the relevant category/topic
 - Review source links and claims periodically; update the page only when a meaningful check has been completed. A changed date alone is not an update.
 - No paid keyword tools, paid APIs, or subscription services are required for this roadmap.
 
+## Current editorial inventory
+
+The guide hub currently contains ten original, source-linked guides: six pet-care or pet-safety guides and four cross-category decision guides. These routes are indexable in the generated site and included in the sitemap. They are not live or publicly published until a hosting provider and production domain are configured.
+
 ## Current limitations
 
 The production domain, hosting provider, public contact channel, and final privacy configuration are not selected. The CI origin `https://choiceatlas.example` is a reserved test fixture only. Product, offer, and comparison data remain intentionally empty. These constraints prevent certification of live SEO, indexing, Core Web Vitals, affiliate eligibility, or commercial readiness.
