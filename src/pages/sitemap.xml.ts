@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { products, isPublishableProduct } from "../data/catalog";
+import { getPublishableProducts } from "../data/catalog";
 import { getPublishableComparisons } from "../data/comparisons";
 
 const escapeXml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
@@ -23,7 +23,7 @@ export const GET: APIRoute = ({ site }) => {
     { path: "/affiliate-disclosure/" }
   ];
 
-  for (const product of products.filter(isPublishableProduct)) {
+  for (const product of getPublishableProducts()) {
     pages.push({ path: `/products/${product.slug}/`, lastmod: product.lastVerifiedAt });
   }
   if (publishableComparisons.length > 0) pages.push({ path: "/comparisons/" });
