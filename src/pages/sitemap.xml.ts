@@ -12,10 +12,10 @@ export const GET: APIRoute = ({ site }) => {
     });
   }
 
+  const publishableComparisons = getPublishableComparisons();
   const pages: Array<{ path: string; lastmod?: string }> = [
     { path: "/" },
     { path: "/categories/" },
-    { path: "/comparisons/" },
     { path: "/guides/" },
     { path: "/guides/how-to-compare-products/" },
     { path: "/about/" },
@@ -25,7 +25,8 @@ export const GET: APIRoute = ({ site }) => {
   for (const product of products.filter(isPublishableProduct)) {
     pages.push({ path: `/products/${product.slug}/`, lastmod: product.lastVerifiedAt });
   }
-  for (const comparison of getPublishableComparisons()) {
+  if (publishableComparisons.length > 0) pages.push({ path: "/comparisons/" });
+  for (const comparison of publishableComparisons) {
     pages.push({ path: `/compare/${comparison.slug}/`, lastmod: comparison.updatedAt });
   }
 
