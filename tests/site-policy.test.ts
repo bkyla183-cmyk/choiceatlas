@@ -250,3 +250,10 @@ test("buying guide hub currently has ten indexable editorial guides", async () =
   assert.equal((hub.match(/class="guide-card"/g) ?? []).length, 10);
   assert.equal((sitemap.match(/path:\s*["']\/guides\//g) ?? []).length, 11);
 });
+
+test("affiliate disclosure links to official endorsement guidance and remains market-aware", async () => {
+  const disclosure = await read("../src/pages/affiliate-disclosure.astro");
+  assert.match(disclosure, /ftc\.gov\/business-guidance\/resources\/ftcs-endorsement-guides/);
+  assert.match(disclosure, /Requirements differ by country/i);
+  assert.match(disclosure, /does not imply that any affiliate program or merchant partnership is currently active/i);
+});
