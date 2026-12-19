@@ -17,7 +17,7 @@ export const GET: APIRoute = ({ site }) => {
     { path: "/categories/" },
     { path: "/comparisons/" },
     { path: "/guides/" },
-    { path: "/guides/how-to-compare-products/", lastmod: "2026-12-19" },
+    { path: "/guides/how-to-compare-products/" },
     { path: "/about/" },
     { path: "/editorial-standards/" }
   ];
