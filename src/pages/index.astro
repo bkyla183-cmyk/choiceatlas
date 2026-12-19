@@ -1,17 +1,17 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {categories} from "../data/categories";
-const description="Smarter choices for pets and everyday products. Explore transparent research, practical buying guides, and evidence-led comparisons.";
+const description="Explore independent product research, practical buying guides, and evidence-led comparisons across technology, home, lifestyle, and pet supplies.";
 const pets=categories.find((category)=>category.slug==="pet-supplies");
 const otherCategories=categories.filter((category)=>category.slug!=="pet-supplies");
 ---
-<BaseLayout title="Smarter Choices. Happier Pets." description={description} canonicalPath="/">
+<BaseLayout title="Independent Product Research & Buying Guides" description={description} canonicalPath="/">
   <section class="hero hero-home hero-pets">
     <div class="container hero-layout">
       <div class="hero-copy">
         <span class="eyebrow">Independent research. Better everyday decisions.</span>
-        <h1>Smarter choices.<br/><span class="hero-highlight">Happier pets.</span></h1>
-        <p>Thoughtful product research, clear comparisons, and practical buying guides for the things that matter to your pets and your home.</p>
+        <h1>Smarter choices.<br/><span class="hero-highlight">Better buys.</span></h1>
+        <p>Independent product research, clear comparisons, and practical buying guides to help you make confident decisions across everyday categories.</p>
         <form class="hero-search" action="/categories/" method="get" role="search">
           <label class="sr-only" for="category-search-home">Search categories and topics</label>
           <input id="category-search-home" type="search" name="q" placeholder="Search categories or topics…" autocomplete="off"/>
