@@ -117,3 +117,23 @@ test("production verifier enforces SEO indexability and sitemap consistency", as
   assert.match(verifier, /duplicate title/);
   assert.match(verifier, /404\.html: must be noindex/);
 });
+
+test("pet buying guides cite authoritative food and travel references", async () => {
+  const [cats, dogs] = await Promise.all([
+    read("../src/pages/guides/how-to-choose-cat-supplies.astro"),
+    read("../src/pages/guides/how-to-choose-dog-supplies.astro")
+  ]);
+  for (const guide of [cats, dogs]) {
+    assert.match(guide, /fda\.gov\/animal-veterinary/);
+    assert.match(guide, /avma\.org\/resources-tools/);
+    assert.match(guide, /Rules and product standards differ by country/i);
+  }
+});
+
+test("affiliate application research records official sources and blocks premature signup", async () => {
+  const readiness = await read("../docs/affiliate-readiness.md");
+  assert.match(readiness, /Do not submit an application yet/i);
+  assert.match(readiness, /three qualifying sales within the first 180 days/i);
+  assert.match(readiness, /Awin publisher requirements/i);
+  assert.match(readiness, /No application, payment, subscription/i);
+});
