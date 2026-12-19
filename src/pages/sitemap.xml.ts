@@ -23,6 +23,10 @@ export const GET: APIRoute = ({ site }) => {
     { path: "/guides/how-to-choose-cat-litter/" },
     { path: "/guides/how-to-choose-dog-car-safety/" },
     { path: "/guides/how-to-read-pet-food-labels/" },
+    { path: "/guides/how-to-evaluate-product-reviews/" },
+    { path: "/guides/how-to-compare-warranties-and-returns/" },
+    { path: "/guides/how-to-check-product-recalls/" },
+    { path: "/guides/how-to-compare-total-cost-of-ownership/" },
     { path: "/about/" },
     { path: "/editorial-standards/" },
     { path: "/affiliate-disclosure/" }
