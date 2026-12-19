@@ -1,4 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+const description="Learn what ChoiceAtlas is building, how product research is evaluated, and why evidence and editorial independence come before commercial links.";
 ---
-<BaseLayout title="About ChoiceAtlas" description="Learn about the purpose and principles behind ChoiceAtlas." canonicalPath="/about/"><article class="container prose"><span class="eyebrow">About</span><h1>Better decisions begin with better information.</h1><p>ChoiceAtlas is an independent product research and comparison project. Its purpose is to help readers understand product differences, evaluate trade-offs, and make informed decisions.</p><h2>What we aim to publish</h2><p>Original buying guides, transparent comparisons, product explainers, and carefully maintained merchant information. Recommendations should explain intended audience, criteria, evidence, and limitations.</p><h2>What we will not do</h2><p>We will not invent reviews, ratings, prices, test results, specifications, or merchant relationships. Affiliate commission is not evidence that a product is better.</p></article></BaseLayout>
+<BaseLayout title="About ChoiceAtlas" description={description} canonicalPath="/about/">
+  <article class="container prose guide-article">
+    <span class="eyebrow">About ChoiceAtlas</span>
+    <h1>Better decisions begin with better information.</h1>
+    <p class="category-lead">ChoiceAtlas is an independent product research and comparison project built to make buying decisions clearer — by showing what is known, what is uncertain, and which trade-offs matter.</p>
+    <p>Shopping information is often fragmented. Product names can hide different models, marketing claims can be difficult to compare, and a price or review score may not tell the whole story. Our aim is to bring useful research into one understandable place without pretending that every product has been tested or that one option is right for everyone.</p>
+    <h2>What we are building</h2>
+    <p>ChoiceAtlas is organized around product categories, practical buying guides, evidence-backed product research, and transparent side-by-side comparisons. The category directory helps readers find a topic; guides explain how to evaluate common decisions; product pages will identify exact models and their limitations; comparisons will show the criteria and sources behind each conclusion.</p>
+    <p>Our initial editorial focus gives dedicated attention to pet supplies, including separate research topics for cats and dogs. The wider category structure covers electronics, home, health and personal care, sports and outdoors, automotive, baby and kids, fashion, beauty, office and productivity, and toys and hobbies.</p>
+    <h2>Evidence before recommendations</h2>
+    <p>We distinguish manufacturer specifications from independent findings, documented hands-on tests, editorial analysis, and retailer offers. Each type of information has a different purpose. A manufacturer’s specification is not an independent test, and a retailer’s description is not proof of long-term performance.</p>
+    <p>When product research is published, it should identify the exact model or variant, provide traceable sources and checked dates, explain meaningful strengths and limitations, and make uncertainty visible. Physical testing is labelled as such only when a dated test record and repeatable method exist. Desk research is never described as hands-on testing.</p>
+    <h2>How we handle scores and comparisons</h2>
+    <p>We do not create default scores or rankings to fill empty pages. A score requires a published, versioned methodology, category-specific criteria, weights that total 100%, and supporting evidence for every criterion. Comparisons require valid product records and evidence for each displayed value. When evidence is insufficient, the appropriate conclusion may be that no recommendation can yet be made.</p>
+    <h2>Editorial independence and commercial relationships</h2>
+    <p>Editorial conclusions must not be determined by affiliate commission, merchant identity, sponsorship, or retailer pricing. Product research and merchant offers are separate records: an offer belongs to a specific merchant and market, and any price or availability claim needs its own recent verification.</p>
+    <p>ChoiceAtlas may use affiliate links in the future. Any active relationship will be identified clearly and only after it has been confirmed. A commercial relationship is not evidence that a product is better.</p>
+    <h2>What the site does not claim</h2>
+    <p>A category listing does not mean that products in it have been reviewed. A buying guide is not a product test. A desk-researched page is not a laboratory assessment. We do not claim universal winners, guaranteed savings, medical outcomes, or safety certifications without evidence specific to the claim and product.</p>
+    <aside class="research-note"><strong>Current development status</strong><p>ChoiceAtlas is being built. Product and merchant-offer records remain unpublished until their evidence and approval requirements are met. No affiliate programme or merchant partnership should be assumed to be active. Read our <a href="/editorial-standards/">editorial standards</a>, browse the <a href="/categories/">category directory</a>, or explore our <a href="/guides/">buying guides</a>.</p></aside>
+  </article>
+</BaseLayout>
