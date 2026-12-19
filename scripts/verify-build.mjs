@@ -28,11 +28,44 @@ await walk(root);
 if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/.");
 
 const failures = [];
+const expectedOrigin = "https://choiceatlas.example";
+for (const name of ["sitemap.xml", "robots.txt"]) {
+  try {
+    const content = await readFile(path.join(root, name), "utf8");
+    if (name === "sitemap.xml") {
+      if (!/<urlset\b/i.test(content)) failures.push("sitemap.xml: missing urlset root");
+      const locations = [...content.matchAll(/<loc>([^<]+)<\/loc>/gi)].map(([, value]) => value);
+      if (locations.length === 0) failures.push("sitemap.xml: no URLs found");
+      if (new Set(locations).size !== locations.length) failures.push("sitemap.xml: duplicate locations");
+      for (const location of locations) {
+        try {
+          const url = new URL(location);
+          if (url.origin !== expectedOrigin || url.protocol !== "https:") failures.push("sitemap.xml: unexpected URL origin " + location);
+        } catch { failures.push("sitemap.xml: invalid URL " + location); }
+      }
+      if (/\/(?:privacy|contact|404)\//i.test(content)) failures.push("sitemap.xml: contains a private, contact, or error route");
+    } else if (!content.includes("Sitemap: " + expectedOrigin + "/sitemap.xml")) {
+      failures.push("robots.txt: missing production sitemap directive");
+    }
+  } catch {
+    failures.push(name + ": missing production output");
+  }
+}
+
+const failures = [];
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing document language`);
   if (!/<title>\s*[^<]+<\/title>/i.test(html)) failures.push(`${relative}: missing title`);
+  const canonicalLinks = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["'][^>]*>/gi)];
+  if (relative !== "404.html" && canonicalLinks.length !== 1) failures.push(relative + ": expected exactly one canonical URL");
+  for (const [, href] of canonicalLinks) {
+    try {
+      const url = new URL(href);
+      if (url.origin !== expectedOrigin || url.protocol !== "https:" || url.search || url.hash) failures.push(relative + ": invalid canonical URL " + href);
+    } catch { failures.push(relative + ": invalid canonical URL " + href); }
+  }
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing meta description`);
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
   if (h1Count !== 1) failures.push(`${relative}: expected exactly one H1, found ${h1Count}`);
