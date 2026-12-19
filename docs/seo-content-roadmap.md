@@ -46,7 +46,7 @@ Initial editorial focus:
 1. Pet supplies hub: cat and dog topics, with safety and suitability as priorities.
 2. Cat care: general supplies, litter selection, feeding, grooming, carriers, and home enrichment.
 3. Dog care: general supplies, walking equipment, travel restraint, feeding, grooming, and training.
-4. Cross-category decision skills: product comparison, model/variant verification, total ownership cost, warranties, returns, and source quality.
+4. Cross-category decision skills: product comparison, review literacy, model/variant verification, total ownership cost, warranties, returns, recalls, and source quality.
 
 Every new guide should link to its parent guide hub, the relevant category/topic, and at least one closely related guide where useful. Every indexable guide should be linked from a crawlable HTML page; no orphan pages.
 
