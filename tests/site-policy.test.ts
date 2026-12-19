@@ -42,6 +42,9 @@ test("public-facing search copy matches the implemented category search", async 
   ]);
   assert.match(home, /Search categories or topics/);
   assert.match(directory, /Search categories and topics/);
+  assert.match(directory, /Astro\.url\.searchParams\.get\("q"\)/);
+  assert.match(directory, /hidden=\{Boolean\(initialQuery && !category\.searchText\.includes\(initialQuery\)\)\}/);
+  assert.match(directory, /value=\{initialQuery\}/);
 });
 
 test("shared layout publishes useful search metadata and accessibility defaults", async () => {
