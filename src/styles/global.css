@@ -221,3 +221,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 
 .directory-search button{min-height:40px;padding:.5rem .85rem;border:0;border-radius:7px;background:var(--teal);color:#fff;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
 .directory-search button:hover{background:#1E6662}
+
+.affiliate-note{margin:0 0 1rem;padding:.85rem 1rem;border-left:3px solid var(--gold);background:#fff;color:var(--muted);font-size:.86rem}
+.affiliate-note a{font-weight:750}
