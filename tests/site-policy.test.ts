@@ -58,3 +58,17 @@ test("shared layout publishes useful search metadata and accessibility defaults"
   assert.match(styles, /:focus-visible/);
   assert.match(styles, /@media print/);
 });
+
+test("original cat and dog guides are linked and included in the public sitemap", async () => {
+  const [guides, sitemap, about] = await Promise.all([
+    read("../src/pages/guides/index.astro"),
+    read("../src/pages/sitemap.xml.ts"),
+    read("../src/pages/about.astro")
+  ]);
+  for (const path of ["how-to-choose-cat-supplies", "how-to-choose-dog-supplies"]) {
+    assert.ok(guides.includes(path));
+    assert.ok(sitemap.includes(path));
+  }
+  assert.match(about, /Evidence before recommendations/i);
+  assert.match(about, /Editorial independence and commercial relationships/i);
+});
