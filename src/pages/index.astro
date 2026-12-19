@@ -1,50 +1,95 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {categories} from "../data/categories";
-const description="Make more confident buying decisions with clear product research, useful comparisons, and transparent evidence standards.";
+const description="Smarter choices for pets and everyday products. Explore transparent research, practical buying guides, and evidence-led comparisons.";
+const pets=categories.find((category)=>category.slug==="pet-supplies");
+const otherCategories=categories.filter((category)=>category.slug!=="pet-supplies");
 ---
-<BaseLayout title="Smarter Choices. Better Buys." description={description} canonicalPath="/">
-  <section class="hero hero-home">
+<BaseLayout title="Smarter Choices. Happier Pets." description={description} canonicalPath="/">
+  <section class="hero hero-home hero-pets">
     <div class="container hero-layout">
       <div class="hero-copy">
-        <span class="eyebrow">Independent product research</span>
-        <h1>Buy with clarity.<br/><span class="hero-highlight">Choose with confidence.</span></h1>
-        <p>Less guesswork, more useful evidence. Explore product categories, understand the trade-offs, and see what is known — and what still needs checking.</p>
+        <span class="eyebrow">Independent research. Better everyday decisions.</span>
+        <h1>Smarter choices.<br/><span class="hero-highlight">Happier pets.</span></h1>
+        <p>Thoughtful product research, clear comparisons, and practical buying guides for the things that matter to your pets and your home.</p>
         <form class="hero-search" action="/categories/" method="get" role="search">
-          <label class="sr-only" for="category-search-home">Search product categories</label>
-          <input id="category-search-home" type="search" name="q" placeholder="What are you looking for? e.g. headphones, cat trees…" autocomplete="off"/>
-          <button type="submit" aria-label="Search categories">Explore</button>
+          <label class="sr-only" for="category-search-home">Search categories and buying guides</label>
+          <input id="category-search-home" type="search" name="q" placeholder="Search products, categories, or guides…" autocomplete="off"/>
+          <button type="submit">Search</button>
         </form>
         <div class="hero-actions">
-          <a class="text-link-light" href="/categories/">Browse all categories <span aria-hidden="true">→</span></a>
-          <a class="text-link-light" href="/editorial-standards/">How our research works</a>
+          <a class="text-link-light" href="/categories/">Explore all categories <span aria-hidden="true">→</span></a>
+          <a class="text-link-light" href="/editorial-standards/">How we research</a>
+        </div>
+        <div class="hero-trust-row" aria-label="Our principles">
+          <span><b aria-hidden="true">✓</b> Evidence-led research</span>
+          <span><b aria-hidden="true">◇</b> Clear trade-offs</span>
+          <span><b aria-hidden="true">↗</b> Independent judgment</span>
         </div>
       </div>
-      <div class="hero-panel" aria-label="ChoiceAtlas research principles">
-        <div class="panel-top"><span class="panel-dot"></span><span>THE CHOICEATLAS APPROACH</span></div>
-        <div class="panel-statement"><span class="panel-number">01</span><div><strong>Evidence over hype</strong><p>Claims linked to sources, not guesswork.</p></div></div>
-        <div class="panel-statement"><span class="panel-number">02</span><div><strong>Trade-offs made clear</strong><p>Understand what matters for your needs.</p></div></div>
-        <div class="panel-statement"><span class="panel-number">03</span><div><strong>Commercial clarity</strong><p>Editorial judgment stays independent.</p></div></div>
+      <aside class="hero-panel hero-principles" aria-label="The ChoiceAtlas approach">
+        <div class="panel-top"><span class="panel-dot"></span><span>THE CHOICEATLAS PROMISE</span></div>
+        <div class="panel-statement"><span class="panel-number">01</span><div><strong>Evidence before opinions</strong><p>We separate sourced facts from assumptions.</p></div></div>
+        <div class="panel-statement"><span class="panel-number">02</span><div><strong>Honest about trade-offs</strong><p>Strengths and limitations both matter.</p></div></div>
+        <div class="panel-statement"><span class="panel-number">03</span><div><strong>No invented rankings</strong><p>Recommendations wait for real evidence.</p></div></div>
         <div class="panel-foot">SMARTER CHOICES. BETTER BUYS.</div>
-      </div>
+      </aside>
     </div>
   </section>
+
+  {pets && <section class="section pet-hub">
+    <div class="container">
+      <div class="section-heading section-heading-row">
+        <div><span class="eyebrow">A special focus</span><h2>Better care starts with better choices.</h2><p class="section-lead">Explore dedicated research topics for cats and dogs — organized around real-life needs.</p></div>
+        <a class="section-link" href={`/categories/${pets.slug}/`}>All pet topics <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="pet-type-grid">
+        {pets.groups?.map((group,index)=><article class:list={["pet-type-card",index===0?"cat-card":"dog-card"]}>
+          <div class="pet-type-top"><span class="pet-type-kicker">{index===0?"FOR CAT PEOPLE":"FOR DOG PEOPLE"}</span><span class="pet-type-count">{group.items.length} research topics</span></div>
+          <h3>{group.label}</h3>
+          <p>{index===0?"From feeding and litter to enrichment, grooming, and safe travel.":"From nutrition and training to comfort, walking, grooming, and safety."}</p>
+          <ul>{group.items.slice(0,6).map((topic)=><li><a href={`/categories/?q=${encodeURIComponent(topic)}`}>{topic}<span aria-hidden="true">↗</span></a></li>)}</ul>
+          <a class="pet-type-link" href={`/categories/${pets.slug}/`}>Explore all {group.label.toLowerCase()} <span aria-hidden="true">→</span></a>
+        </article>)}
+      </div>
+    </div>
+  </section>}
+
   <section class="section section-categories">
     <div class="container">
-      <div class="section-heading section-heading-row"><div><span class="eyebrow">Find your category</span><h2>Start with what you need.</h2></div><a class="section-link" href="/categories/">All categories <span aria-hidden="true">→</span></a></div>
+      <div class="section-heading section-heading-row"><div><span class="eyebrow">Explore the atlas</span><h2>Research across everyday categories.</h2><p class="section-lead">A growing directory built to make product research easier to navigate.</p></div><a class="section-link" href="/categories/">Browse all <span aria-hidden="true">→</span></a></div>
       <div class="category-grid home-category-grid">
-        {categories.map((category,index)=><a class="category-card home-category-card" href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h3>{category.name}</h3><p>{category.description}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}
+        {otherCategories.slice(0,6).map((category,index)=><a class="category-card home-category-card" href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h3>{category.name}</h3><p>{category.description}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}
       </div>
     </div>
   </section>
-  <section class="section section-guides"><div class="container guide-promo"><div><span class="eyebrow">Make a better decision</span><h2>Know what to compare before you buy.</h2><p>Start with a practical framework for checking product claims, compatibility, evidence, and total cost.</p></div><a class="button" href="/guides/how-to-compare-products/">Read the buying guide →</a></div></section>
-  <section class="section section-method">
-    <div class="container method-layout">
-      <div><span class="eyebrow">Built around trust</span><h2>Not every product needs a perfect score. Every recommendation needs a reason.</h2></div>
-      <div class="method-copy"><p>We distinguish manufacturer specifications from independent evidence, desk research from hands-on testing, and product facts from retailer offers.</p><a class="button" href="/editorial-standards/">Read our editorial standards</a></div>
+
+  <section class="section home-editorial">
+    <div class="container home-editorial-grid">
+      <article class="editorial-feature editorial-dark">
+        <span class="eyebrow">Our review process</span><h2>Transparent. Thorough. Unbiased.</h2>
+        <p>Understand how we evaluate sources, distinguish desk research from hands-on testing, and explain product trade-offs.</p>
+        <a class="button button-gold" href="/editorial-standards/">Explore our standards <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="editorial-feature editorial-light">
+        <span class="eyebrow">Buying guide</span><h2>Know what to compare before you buy.</h2>
+        <p>A practical framework for checking product claims, compatibility, quality, and total cost.</p>
+        <a class="button" href="/guides/how-to-compare-products/">Read the guide <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </section>
+
+  <section class="section home-comparisons">
+    <div class="container">
+      <div class="section-heading"><span class="eyebrow">Side-by-side research</span><h2>Comparisons built on evidence.</h2><p class="section-lead">We publish a comparison only when the products, criteria, and supporting evidence are ready.</p></div>
+      <div class="comparison-coming">
+        <span class="coming-icon" aria-hidden="true">≋</span>
+        <div><strong>Our comparison library is being developed.</strong><p>No placeholder products, fabricated scores, or made-up prices. Published comparisons will appear here when verified.</p></div>
+        <a href="/comparisons/">Visit comparisons <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
   <section class="section section-note">
-    <div class="container note-inner"><div><span class="eyebrow">A work in progress</span><h2>Research first. Recommendations when they are ready.</h2><p>ChoiceAtlas is being built. Category pages organize the research ahead; they are not claims that products have already been reviewed, tested, or ranked.</p></div><a class="button secondary-dark" href="/about/">About ChoiceAtlas</a></div>
+    <div class="container note-inner"><div><span class="eyebrow">Our commitment</span><h2>Useful information first. Commercial links second.</h2><p>Retailer relationships never determine our editorial conclusions. When commercial links are introduced, they will be clearly disclosed and kept separate from research judgments.</p></div><a class="button secondary-dark" href="/about/">About ChoiceAtlas</a></div>
   </section>
 </BaseLayout>
