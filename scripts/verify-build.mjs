@@ -30,6 +30,8 @@ if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/.");
 const failures = [];
 const expectedOrigin = "https://choiceatlas.example";
 const sitemapLocations = new Set();
+const seenTitles = new Set();
+const seenCanonicals = new Set();
 for (const name of ["sitemap.xml", "robots.txt"]) {
   try {
     const content = await readFile(path.join(root, name), "utf8");
@@ -58,10 +60,18 @@ for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
   if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing document language`);
-  if (!/<title>\s*[^<]+<\/title>/i.test(html)) failures.push(`${relative}: missing title`);
+  const titleMatch = html.match(/<title>\s*([^<]+)<\/title>/i);
+  if (!titleMatch) failures.push(`${relative}: missing title`);
+  else {
+    const title = titleMatch[1].trim();
+    if (seenTitles.has(title)) failures.push(`${relative}: duplicate title ${title}`);
+    seenTitles.add(title);
+  }
   const canonicalLinks = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["'][^>]*>/gi)];
   if (relative !== "404.html" && canonicalLinks.length !== 1) failures.push(relative + ": expected exactly one canonical URL");
   for (const [, href] of canonicalLinks) {
+    if (seenCanonicals.has(href)) failures.push(`${relative}: duplicate canonical URL ${href}`);
+    seenCanonicals.add(href);
     try {
       const url = new URL(href);
       if (url.origin !== expectedOrigin || url.protocol !== "https:" || url.search || url.hash) failures.push(relative + ": invalid canonical URL " + href);
@@ -70,6 +80,7 @@ for (const file of htmlFiles) {
   if (!/<meta\s+name=["']description["']\s+content=["'][^"']+["']/i.test(html)) failures.push(`${relative}: missing meta description`);
   const robotsMeta = html.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i);
   if (!robotsMeta) failures.push(`${relative}: missing robots meta directive`);
+  else if (relative === "404.html" && !/\bnoindex\b/i.test(robotsMeta[1])) failures.push("404.html: must be noindex");
   else if (relative !== "404.html" && canonicalLinks.length === 1) {
     const canonicalUrl = canonicalLinks[0][1];
     const isNoindex = /\bnoindex\b/i.test(robotsMeta[1]);
