@@ -34,7 +34,7 @@ npm run preview
 - `src/data/comparisons.ts`: evidence-gated comparison records
 - `src/pages/products/[slug].astro` and `src/pages/compare/[slug].astro`: static research page templates
 - `src/styles/`: responsive design system
-- `docs/`: architecture and editorial standards
+- `docs/`: architecture, editorial standards, market research, and the pre-launch release gates
 - `.github/workflows/ci.yml`: automated checks on pushes and pull requests
 
 Empty product and offer arrays are intentional. No product is reviewed, ranked, or tested until its evidence and editorial record exist.
