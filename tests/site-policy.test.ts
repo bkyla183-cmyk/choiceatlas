@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path: string) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("pre-launch privacy and contact drafts stay out of search results", async () => {
+  const [privacy, contact, sitemap] = await Promise.all([
+    read("../src/pages/privacy.astro"),
+    read("../src/pages/contact.astro"),
+    read("../src/pages/sitemap.xml.ts")
+  ]);
+  assert.match(privacy, /indexable=\{false\}/);
+  assert.match(privacy, /pre-launch draft/i);
+  assert.match(contact, /indexable=\{false\}/);
+  assert.match(contact, /does not claim that a monitored support channel is available/i);
+  assert.doesNotMatch(sitemap, /path:\s*["']\/(?:privacy|contact)\//);
+});
+
+test("public affiliate disclosure is indexable and included in sitemap", async () => {
+  const [disclosure, sitemap] = await Promise.all([
+    read("../src/pages/affiliate-disclosure.astro"),
+    read("../src/pages/sitemap.xml.ts")
+  ]);
+  assert.doesNotMatch(disclosure, /indexable=\{false\}/);
+  assert.match(disclosure, /does not imply that any affiliate program or merchant partnership is currently active/i);
+  assert.match(sitemap, /path:\s*["']\/affiliate-disclosure\//);
+});
+
+test("editorial standards explain testing and prevent commercial influence on rankings", async () => {
+  const standards = await read("../src/pages/editorial-standards.astro");
+  assert.match(standards, /Desk research/i);
+  assert.match(standards, /Hands-on tested/i);
+  assert.match(standards, /must never determine a score, ranking, or editorial verdict/i);
+  assert.match(standards, /weights must be visible and total 100%/i);
+});
