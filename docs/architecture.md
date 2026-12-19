@@ -7,6 +7,7 @@ An English-first global product research and comparison platform. The initial bu
 - Astro + TypeScript, static output, local version-controlled data.
 - Public content must be present in delivered HTML and crawlable without client-side rendering.
 - Avoid heavy client frameworks and third-party font, analytics, or advertising requests by default.
+- Category search is a progressive client-side enhancement: the full category directory is present in static HTML, and a `?q=` URL is restored and filtered after page load. It is not server-rendered per query on static hosting; do not describe it as server-side search.
 - Node.js 22+; CI runs Astro checks and a production build.
 - Configure the real production origin only after a domain is approved. Do not emit placeholder canonicals or a sitemap for an invented domain.
 
