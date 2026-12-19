@@ -33,7 +33,10 @@ function validProduct(overrides: Partial<ProductRecord> = {}): ProductRecord {
       { url: "https://review.example.org/headphones", publisher: "Independent Test Desk", checkedAt: stamp, evidenceType: "independent-review" }
     ],
     images: [{ src: "/product-images/example/headphones.webp", alt: "Example headphones", sourceUrl: "https://example.com/image", usageRights: "manufacturer-press" }],
-    ...overrides
+    ...overrides,
+    editorialVerdict: overrides.editorialVerdict ?? "A bounded editorial assessment used only in automated tests.",
+    strengths: overrides.strengths ?? ["Documented model information", "Clear compatibility information"],
+    limitations: overrides.limitations ?? ["Long-term durability has not been independently established"]
   };
 }
 
