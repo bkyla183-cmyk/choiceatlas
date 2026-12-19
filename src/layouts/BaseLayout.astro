@@ -10,7 +10,7 @@ const websiteSchema=siteUrl?JSON.stringify({
   "name":"ChoiceAtlas",
   "description":"Independent product research, buying guides, and evidence-led comparisons across everyday categories.",
   "url":siteUrl
-}).replace(/<//g,"\\u003c"):undefined;
+}).replace(/</g,"\\u003c"):undefined;
 const navItems=[
   {label:"Categories",href:"/categories/"},
   {label:"Comparisons",href:"/comparisons/"},
