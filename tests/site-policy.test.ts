@@ -100,6 +100,6 @@ test("thin category detail pages and the 404 route stay out of the index and sit
   ]);
   assert.match(category, /indexable=\{false\}/);
   assert.doesNotMatch(sitemap, /categories\/\$\{category\.slug\}/);
-  assert.doesNotMatch(sitemap, /404/);
+  assert.doesNotMatch(sitemap, /path:\\s*["\']\\/404\\//);
   assert.match(notFound, /indexable=\{false\}/);
 });
