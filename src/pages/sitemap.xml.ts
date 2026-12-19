@@ -18,6 +18,8 @@ export const GET: APIRoute = ({ site }) => {
     { path: "/categories/" },
     { path: "/guides/" },
     { path: "/guides/how-to-compare-products/" },
+    { path: "/guides/how-to-choose-cat-supplies/" },
+    { path: "/guides/how-to-choose-dog-supplies/" },
     { path: "/about/" },
     { path: "/editorial-standards/" },
     { path: "/affiliate-disclosure/" }
