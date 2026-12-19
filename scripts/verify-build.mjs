@@ -52,7 +52,6 @@ for (const name of ["sitemap.xml", "robots.txt"]) {
   }
 }
 
-const failures = [];
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
