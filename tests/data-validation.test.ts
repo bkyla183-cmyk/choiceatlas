@@ -108,7 +108,10 @@ test("comparisons publish only when all referenced products and evidence are val
     criteria: [{ name: "Documented feature", explanation: "A neutral example criterion.",
       values: { [productA.id]: "Present", [productB.id]: "Not listed" },
       evidence: { [productA.id]: "https://example.com/a", [productB.id]: "https://example.com/b" } }],
-    sources: [\n      { url: "https://example.com/method", publisher: "Example source", checkedAt: stamp, evidenceType: "independent-review" },\n      { url: "https://example.org/official", publisher: "Official documentation", checkedAt: stamp, evidenceType: "manufacturer" }\n    ],
+    sources: [
+      { url: "https://example.com/method", publisher: "Example source", checkedAt: stamp, evidenceType: "independent-review" },
+      { url: "https://example.org/official", publisher: "Official documentation", checkedAt: stamp, evidenceType: "manufacturer" }
+    ],
     verdict: "This fixture has no real-world buying recommendation.", updatedAt: stamp, status: "published"
   };
   try {
