@@ -1,18 +1,18 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishableComparisons } from "../../data/comparisons";
-const publishedComparisons = getPublishableComparisons();
 export function getStaticPaths() {
-  return publishedComparisons.map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } }));
+  return getPublishableComparisons().map((comparison) => ({ params: { slug: comparison.slug }, props: { comparison } }));
 }
 const { comparison } = Astro.props;
 ---
 <BaseLayout title={comparison.title} description={comparison.introduction} canonicalPath={`/compare/${comparison.slug}/`}>
   <article class="container prose comparison-detail">
-    <span class="eyebrow">Head-to-head comparison</span>
+    <a class="back-link" href="/comparisons/">← All comparisons</a>
+    <span class="eyebrow">Evidence-backed comparison</span>
     <h1>{comparison.title}</h1>
     <p class="category-lead">{comparison.introduction}</p>
-    <p class="product-meta">Methodology {comparison.methodologyVersion} · Updated {comparison.updatedAt}</p>
+    <div class="product-meta"><span>Methodology</span><time>{comparison.methodologyVersion}</time><span>Updated</span><time datetime={new Date(comparison.updatedAt).toISOString()}>{new Date(comparison.updatedAt).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}</time></div>
     <div class="comparison-products">
       {comparison.comparedProducts.map((product)=><section class="comparison-product"><span class="eyebrow">{product.brand}</span><h2>{product.name}</h2>{product.model && <p>{product.model}</p>}<a href={`/products/${product.slug}/`}>Read product research →</a></section>)}
     </div>
