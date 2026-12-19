@@ -137,3 +137,15 @@ test("affiliate application research records official sources and blocks prematu
   assert.match(readiness, /Awin publisher requirements/i);
   assert.match(readiness, /No application, payment, subscription/i);
 });
+
+test("SEO build verifier uses one configurable HTTPS origin instead of a fixed production domain", async () => {
+  const [verifier, workflow, astroConfig] = await Promise.all([
+    read("../scripts/verify-build.mjs"),
+    read("../.github/workflows/ci.yml"),
+    read("../astro.config.mjs")
+  ]);
+  assert.match(verifier, /process\.env\.PUBLIC_SITE_URL\?\.trim\(\)/);
+  assert.match(verifier, /configuredUrl\.protocol !== "https:"/);
+  assert.match(workflow, /env:\s+PUBLIC_SITE_URL: https:\/\/choiceatlas\.example/);
+  assert.match(astroConfig, /process\.env\.PUBLIC_SITE_URL/);
+});
