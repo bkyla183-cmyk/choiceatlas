@@ -39,13 +39,14 @@ function isRecentDate(value: string, maxAgeMs: number, now = Date.now()): boolea
   return Number.isFinite(timestamp) && timestamp <= now + 5 * 60_000 && now - timestamp <= maxAgeMs;
 }
 function isHttpsUrl(value: string): boolean {
-  try { return new URL(value).protocol === "https:"; }
+  try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password; }
   catch { return false; }
 }
 function isAllowedMerchantUrl(value: string, allowedHosts: string[]): boolean {
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password &&
+      (url.port === "" || url.port === "443") &&
       allowedHosts.some((allowed) => url.hostname.toLowerCase() === allowed.toLowerCase());
   } catch { return false; }
 }
@@ -74,6 +75,7 @@ export function isPublishableProduct(product: ProductRecord, now = Date.now()): 
         Math.abs(totalWeight - 100) > 0.01 ||
         criteria.some((criterion) => !criterion.name.trim() || !criterion.evidence.trim() ||
           !Number.isFinite(criterion.weight) || criterion.weight <= 0 ||
+          !isHttpsUrl(criterion.evidence) ||
           !Number.isFinite(criterion.value) || criterion.value < 0 || criterion.value > scale)) return false;
   }
   return true;
