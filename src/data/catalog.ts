@@ -95,7 +95,7 @@ export function getApprovedOffer(
   const offer = matchingOffers[0];
   if (!getPublishableProducts(now).some((product) => product.id === offer.productId)) return undefined;
   const market = markets.find((item) => item.code === offer.market && item.status === "enabled");
-  if (!offer || !market || offer.status !== "approved" || !offer.approvedAt ||
+  if (!offer || !market || offer.status !== "approved" || offer.availability !== "in-stock" || !offer.approvedAt ||
       !isRecentDate(offer.approvedAt, 365 * 24 * 60 * 60_000, now) ||
       !isRecentDate(offer.verifiedAt, 72 * 60 * 60_000, now) ||
       !offer.merchant.trim() || offer.currency !== market.currency ||
