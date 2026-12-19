@@ -23,9 +23,6 @@ function validProduct(overrides: Partial<ProductRecord> = {}): ProductRecord {
     brand: "Example Audio",
     categorySlug: "electronics",
     summary: "A test fixture used only to validate publication rules.",
-    editorialVerdict: "A bounded editorial assessment used only in automated tests.",
-    strengths: ["Documented model information", "Clear compatibility information"],
-    limitations: ["Long-term durability has not been independently established"],
     status: "published",
     lastVerifiedAt: stamp,
     sources: [
