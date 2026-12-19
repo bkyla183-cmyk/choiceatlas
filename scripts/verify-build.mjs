@@ -28,7 +28,18 @@ await walk(root);
 if (htmlFiles.length === 0) throw new Error("No HTML pages found in dist/.");
 
 const failures = [];
-const expectedOrigin = "https://choiceatlas.example";
+const configuredSiteUrl = process.env.PUBLIC_SITE_URL?.trim() || "https://choiceatlas.example";
+let expectedOrigin;
+try {
+  const configuredUrl = new URL(configuredSiteUrl);
+  if (configuredUrl.protocol !== "https:" || configuredUrl.pathname !== "/" ||
+      configuredUrl.search || configuredUrl.hash || configuredUrl.username || configuredUrl.password) {
+    throw new Error("PUBLIC_SITE_URL must be an HTTPS origin without a path, query, or credentials.");
+  }
+  expectedOrigin = configuredUrl.origin;
+} catch (error) {
+  throw new Error("Invalid PUBLIC_SITE_URL. Set it to the canonical HTTPS origin (for example, https://www.example.com).", { cause: error });
+}
 const sitemapLocations = new Set();
 const seenTitles = new Set();
 const seenCanonicals = new Set();
