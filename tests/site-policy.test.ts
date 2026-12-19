@@ -43,5 +43,5 @@ test("public-facing search copy matches the implemented category search", async 
   ]);
   assert.match(home, /Search categories or topics/);
   assert.match(directory, /Search categories and topics/);
-  assert.doesNotMatch(productTemplate, /<\\/section>\\}/);
+  assert.equal(productTemplate.includes("</section>}"), false);
 });
