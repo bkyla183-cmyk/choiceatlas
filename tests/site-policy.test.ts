@@ -165,6 +165,13 @@ test("new cat litter and dog vehicle-safety guides are original, linked, and sit
   assert.match(cats, /AAFP and ISFM/);
   assert.match(dogs, /American Veterinary Medical Association/);
   assert.match(dogs, /crash-testing claims/);
+  const [catHub, dogHub] = await Promise.all([
+    read("../src/pages/guides/how-to-choose-cat-supplies.astro"),
+    read("../src/pages/guides/how-to-choose-dog-supplies.astro")
+  ]);
+  assert.match(catHub, /href="\/guides\/how-to-choose-cat-litter\//);
+  assert.match(dogHub, /href="\/guides\/how-to-choose-dog-car-safety\//);
+  assert.match(dogHub, /href="\/guides\/how-to-read-pet-food-labels\//);
 });
 
 test("pet food label guide is discoverable and uses FDA and AAFCO primary references", async () => {
@@ -177,5 +184,6 @@ test("pet food label guide is discoverable and uses FDA and AAFCO primary refere
   assert.ok(sitemap.includes("how-to-read-pet-food-labels"));
   assert.match(guide, /fda\.gov\/animal-veterinary/);
   assert.match(guide, /aafco\.org/);
+  assert.match(guide, /does not itself test, approve, or certify individual pet foods/i);
   assert.match(guide, /Rules and product standards differ by country/i);
 });
