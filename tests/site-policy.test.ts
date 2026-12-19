@@ -149,3 +149,20 @@ test("SEO build verifier uses one configurable HTTPS origin instead of a fixed p
   assert.match(workflow, /env:\s+PUBLIC_SITE_URL: https:\/\/choiceatlas\.example/);
   assert.match(astroConfig, /process\.env\.PUBLIC_SITE_URL/);
 });
+
+test("new cat litter and dog vehicle-safety guides are original, linked, and sitemap-indexed", async () => {
+  const [hub, sitemap, cats, dogs] = await Promise.all([
+    read("../src/pages/guides/index.astro"),
+    read("../src/pages/sitemap.xml.ts"),
+    read("../src/pages/guides/how-to-choose-cat-litter.astro"),
+    read("../src/pages/guides/how-to-choose-dog-car-safety.astro")
+  ]);
+  assert.ok(hub.includes("how-to-choose-cat-litter"));
+  assert.ok(hub.includes("how-to-choose-dog-car-safety"));
+  assert.ok(sitemap.includes("how-to-choose-cat-litter"));
+  assert.ok(sitemap.includes("how-to-choose-dog-car-safety"));
+  assert.match(cats, /Cornell Feline Health Center/);
+  assert.match(cats, /AAFP and ISFM/);
+  assert.match(dogs, /American Veterinary Medical Association/);
+  assert.match(dogs, /crash-testing claims/);
+});
