@@ -5,7 +5,7 @@ This checklist is intentionally separate from public-facing policy pages. Do not
 ## 1. Production identity and infrastructure
 - [ ] Choose and register the production domain.
 - [ ] Configure the final hosting provider and production deployment target.
-- [ ] Set `PUBLIC_SITE_URL` to the canonical HTTPS origin and verify redirects to one preferred host.
+- [ ] Set `PUBLIC_SITE_URL` to the purchased canonical HTTPS origin in the production host and verify redirects to one preferred host. CI currently uses `https://choiceatlas.example` only as a reserved test fixture; it is not a live domain.
 - [ ] Verify TLS, HSTS policy at the host, compression, cache headers, 404 handling, and trailing-slash redirects.
 - [ ] Verify production `/robots.txt` and `/sitemap.xml`; submit the sitemap to search tools only after the public site is ready.
 - [ ] Confirm the deployed commit matches the CI-tested main commit.
@@ -48,6 +48,7 @@ This checklist is intentionally separate from public-facing policy pages. Do not
 - [ ] Test all routes and internal links in the deployed production build.
 - [ ] Test mobile widths, keyboard-only navigation, focus visibility, screen-reader labels, reduced motion, and contrast.
 - [ ] Validate canonical URLs, robots directives, sitemap entries, structured data, Open Graph metadata, and 404 responses.
+- [ ] Re-run the SEO build verifier with the exact production `PUBLIC_SITE_URL`; never ship the CI `.example` fixture as the canonical origin.
 - [ ] Run performance checks on representative mobile connections; address oversized assets and layout shifts.
 - [ ] Confirm no secrets, development placeholders, dead forms, empty ad files, or unapproved third-party scripts are deployed.
 - [ ] Keep a rollback point and record the release commit.
