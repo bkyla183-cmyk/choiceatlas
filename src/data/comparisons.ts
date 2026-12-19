@@ -30,7 +30,7 @@ function recent(value: string): boolean {
     Date.now() - date <= 365 * 24 * 60 * 60_000;
 }
 function https(value: string): boolean {
-  try { return new URL(value).protocol === "https:"; } catch { return false; }
+  try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password; } catch { return false; }
 }
 
 export function getPublishableComparisons() {
@@ -49,7 +49,10 @@ export function getPublishableComparisons() {
     const validCriteria = comparison.criteria.every((criterion) =>
       criterion.name.trim() && criterion.explanation.trim() &&
       comparison.productIds.every((id) =>
-        criterion.values[id] !== undefined && criterion.evidence[id] && https(criterion.evidence[id])
+        criterion.values[id] !== undefined &&
+        (typeof criterion.values[id] !== "string" || criterion.values[id].trim().length > 0) &&
+        (typeof criterion.values[id] !== "number" || Number.isFinite(criterion.values[id])) &&
+        criterion.evidence[id] && https(criterion.evidence[id])
       )
     );
     const validSources = comparison.sources.every((source) =>
