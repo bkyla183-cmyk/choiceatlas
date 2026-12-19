@@ -60,6 +60,7 @@ test("scores require a complete 100 percent weighted methodology", () => {
     { name: "Battery", value: 8, weight: 40, evidence: "https://example.com/battery" }
   ] };
   assert.equal(isPublishableProduct(validProduct({ score }), now), true);
+  assert.equal(isPublishableProduct(validProduct({ score: { ...score, criteria: [{ ...score.criteria[0], evidence: "http://example.com/comfort" }, score.criteria[1]] } }), now), false);
   assert.equal(isPublishableProduct(validProduct({ score: { ...score, criteria: [{ ...score.criteria[0], weight: 50 }, score.criteria[1]] } }), now), false);
 });
 
