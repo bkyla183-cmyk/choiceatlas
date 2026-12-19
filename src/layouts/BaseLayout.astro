@@ -8,14 +8,9 @@ const websiteSchema=siteUrl?JSON.stringify({
   "@context":"https://schema.org",
   "@type":"WebSite",
   "name":"ChoiceAtlas",
-  "description":"Independent product research and comparisons built around evidence and transparency.",
-  "url":siteUrl,
-  "potentialAction": {
-    "@type":"SearchAction",
-    "target":`${siteUrl}/categories/?q={search_term_string}`,
-    "query-input":"required name=search_term_string"
-  }
-}).replace(/</g,"\\u003c"):undefined;
+  "description":"Independent product research, buying guides, and evidence-led comparisons across everyday categories.",
+  "url":siteUrl
+}).replace(/<//g,"\\u003c"):undefined;
 const navItems=[
   {label:"Categories",href:"/categories/"},
   {label:"Comparisons",href:"/comparisons/"},
