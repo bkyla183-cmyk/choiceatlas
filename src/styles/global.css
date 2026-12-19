@@ -218,3 +218,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 :root{--muted:#59697A}
 :where(button,input,select,textarea,a,[tabindex]):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media print{.site-header,.site-footer,.hero-search,.header-search-link,.button{display:none!important}body{background:#fff;color:#000}.container{width:100%;max-width:none}.prose a{color:#000;text-decoration:underline}.section{padding:1rem 0}}
+
+.directory-search button{min-height:40px;padding:.5rem .85rem;border:0;border-radius:7px;background:var(--teal);color:#fff;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer}
+.directory-search button:hover{background:#1E6662}
