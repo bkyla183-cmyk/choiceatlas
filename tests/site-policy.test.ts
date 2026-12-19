@@ -225,3 +225,28 @@ test("cross-category buying guides are linked from the hub, comparison framework
     assert.ok(sitemap.includes(slug), slug + " missing from sitemap");
   }
 });
+
+test("review, warranty, recall, and total-cost guides cite appropriate primary authorities", async () => {
+  const [reviews, warranties, recalls, costs] = await Promise.all([
+    read("../src/pages/guides/how-to-evaluate-product-reviews.astro"),
+    read("../src/pages/guides/how-to-compare-warranties-and-returns.astro"),
+    read("../src/pages/guides/how-to-check-product-recalls.astro"),
+    read("../src/pages/guides/how-to-compare-total-cost-of-ownership.astro")
+  ]);
+  assert.match(reviews, /ftc\.gov\/business-guidance/);
+  assert.match(reviews, /material connections|incentives/i);
+  assert.match(warranties, /consumer\.ftc\.gov\/articles\/warranties/);
+  assert.match(warranties, /return policy separately/i);
+  assert.match(recalls, /cpsc\.gov\/Recalls/);
+  assert.match(recalls, /exact model/i);
+  assert.match(costs, /energystar\.gov/);
+  assert.match(costs, /local tariff/i);
+});
+test("buying guide hub currently has ten indexable editorial guides", async () => {
+  const [hub, sitemap] = await Promise.all([
+    read("../src/pages/guides/index.astro"),
+    read("../src/pages/sitemap.xml.ts")
+  ]);
+  assert.equal((hub.match(/class="guide-card"/g) ?? []).length, 10);
+  assert.equal((sitemap.match(/path:\s*["']\/guides\//g) ?? []).length, 11);
+});
