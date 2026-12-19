@@ -34,3 +34,14 @@ test("editorial standards explain testing and prevent commercial influence on ra
   assert.match(standards, /must never determine a score, ranking, or editorial verdict/i);
   assert.match(standards, /weights must be visible and total 100%/i);
 });
+
+test("public-facing search copy matches the implemented category search", async () => {
+  const [home, directory, productTemplate] = await Promise.all([
+    read("../src/pages/index.astro"),
+    read("../src/pages/categories/index.astro"),
+    read("../src/pages/products/[slug].astro")
+  ]);
+  assert.match(home, /Search categories or topics/);
+  assert.match(directory, /Search categories and topics/);
+  assert.doesNotMatch(productTemplate, /<\\/section>\\}/);
+});
