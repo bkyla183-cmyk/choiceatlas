@@ -91,6 +91,10 @@ test("merchant approval requires an enabled market, fresh timestamps and exact a
     market.status = "enabled";
     assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now)?.id, offer.id);
     assert.equal(getApprovedOffer(offer.id, ["example.com"], now), undefined);
+    const duplicate = { ...offer, productId: "another-product" };
+    merchantOffers.push(duplicate);
+    assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now), undefined);
+    merchantOffers.splice(merchantOffers.indexOf(duplicate), 1);
     assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now + 25 * 60 * 60_000), undefined);
   } finally {
     merchantOffers.splice(merchantOffers.indexOf(offer), 1);
