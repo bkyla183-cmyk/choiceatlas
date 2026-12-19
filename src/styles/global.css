@@ -120,3 +120,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid rgba(
 .comparison-detail .comparison-table-wrap{box-shadow:0 8px 30px rgba(13,27,45,.045)}
 .comparison-detail .comparison-table thead th{background:#EAF2F1}
 @media(max-width:680px){.comparison-list{grid-template-columns:1fr}.site-header nav{gap:.75rem}.site-header nav a{font-size:.82rem}}
+
+/* Editorial evidence panels and real topic navigation */
+.topic-list li{padding:0;border-bottom:1px solid var(--line);list-style:none}
+.topic-list li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem .15rem;color:var(--navy);font-weight:650;text-decoration:none}
+.topic-list li a span{color:var(--teal);transition:transform .18s ease}
+.topic-list li a:hover{color:var(--teal)}
+.topic-list li a:hover span{transform:translate(2px,-2px)}
+.topic-list li a:focus-visible,.site-header a:focus-visible,.button:focus-visible,.text-link-light:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.pros-cons-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.pros-panel,.cons-panel{padding:1.2rem 1.35rem;border:1px solid var(--line);border-radius:12px;background:#F8FAFB}
+.pros-panel{border-top:3px solid var(--teal)}
+.cons-panel{border-top:3px solid var(--gold)}
+.pros-cons-grid h3{margin:.1rem 0 .6rem;font-size:1rem}
+.pros-cons-grid ul{margin:.4rem 0;padding-left:1.2rem}
+@media(max-width:600px){.pros-cons-grid{grid-template-columns:1fr}}
