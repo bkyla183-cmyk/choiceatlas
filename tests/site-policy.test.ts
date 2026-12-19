@@ -83,3 +83,11 @@ test("custom 404 page is helpful, noindex, and has no canonical target", async (
   assert.match(notFound, /Return to the homepage/);
   assert.match(layout, /canonicalPath\?:string\|null/);
 });
+
+test("merchant links carry a nearby affiliate disclosure and safe link attributes", async () => {
+  const product = await read("../src/pages/products/[slug].astro");
+  assert.match(product, /Some merchant links may be affiliate links/);
+  assert.match(product, /href="\/affiliate-disclosure\//);
+  assert.match(product, /rel="sponsored nofollow noopener noreferrer"/);
+  assert.match(product, /opens in a new tab/);
+});
