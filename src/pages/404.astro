@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page Not Found" description="The page you requested could not be found." canonicalPath={null} indexable={false}>
+  <section class="container prose guide-article">
+    <span class="eyebrow">404 · Page not found</span>
+    <h1>We couldn't find that page.</h1>
+    <p class="category-lead">The address may be incorrect, or the page may have moved. You can continue exploring ChoiceAtlas from the links below.</p>
+    <p><a class="button" href="/">Return to the homepage</a></p>
+    <ul>
+      <li><a href="/categories/">Browse product categories</a></li>
+      <li><a href="/guides/">Read buying guides</a></li>
+      <li><a href="/editorial-standards/">Review our editorial standards</a></li>
+    </ul>
+  </section>
+</BaseLayout>
