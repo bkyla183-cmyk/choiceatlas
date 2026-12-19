@@ -90,8 +90,10 @@ export function isPublishableProduct(product: ProductRecord, now = Date.now()): 
 export function getApprovedOffer(
   offerId: string, allowedHosts: string[], now = Date.now()
 ): MerchantOffer | undefined {
-  const offer = merchantOffers.find((item) => item.id === offerId);
-  const market = offer && markets.find((item) => item.code === offer.market && item.status === "enabled");
+  const matchingOffers = merchantOffers.filter((item) => item.id === offerId);
+  if (matchingOffers.length !== 1) return undefined;
+  const offer = matchingOffers[0];
+  const market = markets.find((item) => item.code === offer.market && item.status === "enabled");
   if (!offer || !market || offer.status !== "approved" || !offer.approvedAt ||
       !isRecentDate(offer.approvedAt, 365 * 24 * 60 * 60_000, now) ||
       !isRecentDate(offer.verifiedAt, 72 * 60 * 60_000, now) ||
@@ -106,8 +108,11 @@ export function getApprovedOffer(
 export function getApprovedOffersForProduct(
   productId: string, allowedHosts: string[], now = Date.now()
 ): MerchantOffer[] {
-  return merchantOffers.filter((offer) =>
-    offer.productId === productId && getApprovedOffer(offer.id, allowedHosts, now) !== undefined
+  const candidates = merchantOffers.filter((offer) => offer.productId === productId);
+  const idCounts = new Map<string, number>();
+  for (const offer of candidates) idCounts.set(offer.id, (idCounts.get(offer.id) ?? 0) + 1);
+  return candidates.filter((offer) =>
+    idCounts.get(offer.id) === 1 && getApprovedOffer(offer.id, allowedHosts, now) !== undefined
   );
 }
 
