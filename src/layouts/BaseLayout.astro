@@ -9,7 +9,12 @@ const websiteSchema=siteUrl?JSON.stringify({
   "@type":"WebSite",
   "name":"ChoiceAtlas",
   "description":"Independent product research and comparisons built around evidence and transparency.",
-  "url":siteUrl
+  "url":siteUrl,
+  "potentialAction": {
+    "@type":"SearchAction",
+    "target":`${siteUrl}/categories/?q={search_term_string}`,
+    "query-input":"required name=search_term_string"
+  }
 }).replace(/</g,"\\u003c"):undefined;
 const navItems=[
   {label:"Categories",href:"/categories/"},
@@ -35,11 +40,14 @@ const currentPath=Astro.url.pathname;
     {canonical&&<link rel="canonical" href={canonical}/>}
     {websiteSchema&&<script type="application/ld+json" set:html={websiteSchema}/>}
     <meta property="og:type" content="website"/>
+    <meta property="og:locale" content="en_US"/>
     <meta property="og:site_name" content="ChoiceAtlas"/>
     <meta property="og:title" content={title}/>
     <meta property="og:description" content={description}/>
     {canonical&&<meta property="og:url" content={canonical}/>}
     <meta name="twitter:card" content="summary"/>
+    <meta name="twitter:title" content={`${title} | ChoiceAtlas`}/>
+    <meta name="twitter:description" content={description}/>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
