@@ -26,7 +26,7 @@ export const GET: APIRoute = ({ site }) => {
     pages.push({ path: `/products/${product.slug}/`, lastmod: product.lastVerifiedAt });
   }
   for (const comparison of getPublishableComparisons()) {
-    pages.push({ path: `/comparisons/${comparison.slug}/`, lastmod: comparison.updatedAt });
+    pages.push({ path: `/compare/${comparison.slug}/`, lastmod: comparison.updatedAt });
   }
 
   const entries = pages.map(({ path, lastmod }) =>
