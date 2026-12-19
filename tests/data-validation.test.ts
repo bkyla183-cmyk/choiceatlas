@@ -84,7 +84,9 @@ test("merchant approval requires an enabled market, fresh timestamps and exact a
     affiliateUrl: "https://store.example.com/ref", status: "approved",
     approvedAt: stamp, verifiedAt: stamp
   };
+  const product = validProduct();
   try {
+    products.push(product);
     market.status = "research-only";
     merchantOffers.push(offer);
     assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now), undefined);
@@ -98,6 +100,7 @@ test("merchant approval requires an enabled market, fresh timestamps and exact a
     assert.equal(getApprovedOffer(offer.id, ["store.example.com"], now + 25 * 60 * 60_000), undefined);
   } finally {
     merchantOffers.splice(merchantOffers.indexOf(offer), 1);
+    products.splice(products.indexOf(product), 1);
     market.status = previousStatus;
   }
 });
