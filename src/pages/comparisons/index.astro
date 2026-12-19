@@ -3,7 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getPublishableComparisons } from "../../data/comparisons";
 const publishedComparisons = getPublishableComparisons();
 ---
-<BaseLayout title="Product Comparisons" description="Evidence-led product comparisons with visible criteria, sources, and clear trade-offs." canonicalPath="/comparisons/">
+<BaseLayout title="Product Comparisons" description="Evidence-led product comparisons with visible criteria, sources, and clear trade-offs." canonicalPath="/comparisons/" indexable={publishedComparisons.length > 0}>
   <section class="container prose comparison-index">
     <span class="eyebrow">Compare with context</span>
     <h1>Product comparisons, without the guesswork.</h1>
