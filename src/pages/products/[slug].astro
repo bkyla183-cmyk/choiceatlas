@@ -1,11 +1,15 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { products, isPublishableProduct } from "../../data/catalog";
+import { products, isPublishableProduct, getApprovedOffersForProduct } from "../../data/catalog";
+import { markets, formatMarketPrice } from "../../data/markets";
 export function getStaticPaths() {
   return products.filter(isPublishableProduct).map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product } = Astro.props;
 const updated = new Date(product.lastVerifiedAt);
+const allowedMerchantHosts = (process.env.MERCHANT_HOST_ALLOWLIST ?? "").split(",").map((host) => host.trim()).filter(Boolean);
+const offers = getApprovedOffersForProduct(product.id, allowedMerchantHosts);
+const marketByCode = new Map(markets.map((market) => [market.code, market]));
 ---
 <BaseLayout title={`${product.brand} ${product.name}`} description={product.summary} canonicalPath={`/products/${product.slug}/`}>
   <article class="container prose product-detail">
@@ -19,6 +23,9 @@ const updated = new Date(product.lastVerifiedAt);
     {product.handsOnTest && <aside class="research-note"><strong>Hands-on testing record</strong><p>Tested by {product.handsOnTest.testedBy} on {product.handsOnTest.testedAt}. Method: <a href={product.handsOnTest.methodUrl} rel="nofollow">testing methodology</a>{product.handsOnTest.duration ? ` · Duration: ${product.handsOnTest.duration}` : ""}.</p></aside>}
     {product.editorialVerdict && <section><h2>Editorial assessment</h2><p>{product.editorialVerdict}</p></section>}
     {product.score && <section><h2>How the score is built</h2><p>Methodology version: {product.score.methodologyVersion}. Score: {product.score.value} / {product.score.scale}.</p><ul>{product.score.criteria.map((criterion)=><li><strong>{criterion.name}</strong>: {criterion.value} · Weight: {criterion.weight}% — {criterion.evidence}</li>)}</ul></section>}
+    <section class="offers-section"><h2>Verified merchant offers</h2>
+      {offers.length ? <div class="offer-list">{offers.map((offer)=><div class="offer-card"><div><strong>{offer.merchant}</strong><span class="offer-market">{offer.market}</span><p>{offer.availability === "in-stock" ? "In stock when checked" : offer.availability === "out-of-stock" ? "Out of stock when checked" : "Availability not confirmed"}</p>{offer.price !== undefined && marketByCode.has(offer.market) && <span class="offer-price">{formatMarketPrice(offer.price,marketByCode.get(offer.market)!)}</span>}</div><div><a class="button offer-button" href={offer.affiliateUrl ?? offer.destinationUrl} rel="sponsored nofollow noopener noreferrer" target="_blank">Visit merchant ↗</a><small>Verified {new Date(offer.verifiedAt).toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"})}</small></div></div>)}</div> : <p>No verified merchant offers are currently listed for this product. We do not display unapproved links or stale prices.</p>}
+    </section>
     <section><h2>Sources and verification</h2><ul class="source-list">{product.sources.map((source)=><li><a href={source.url} rel="nofollow noopener noreferrer">{source.publisher}</a> · {source.evidenceType} · checked {source.checkedAt}{source.market ? ` · ${source.market}` : ""}</li>)}</ul></section>
   </article>
 </BaseLayout>
