@@ -34,16 +34,19 @@ function https(value: string): boolean {
 }
 
 export function getPublishableComparisons() {
-  return comparisons.flatMap((comparison) => {
+  const availableProducts = getPublishableProducts();
+  const eligible = comparisons.flatMap((comparison) => {
     if (comparison.status !== "published" ||
         !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(comparison.slug) ||
-        !comparison.title.trim() || !comparison.introduction.trim() ||
+        !comparison.id.trim() || !comparison.title.trim() || !comparison.introduction.trim() ||
         !comparison.verdict.trim() || !comparison.methodologyVersion.trim() ||
         !recent(comparison.updatedAt) || comparison.productIds.length < 2 ||
         new Set(comparison.productIds).size !== comparison.productIds.length ||
-        comparison.criteria.length === 0 || comparison.sources.length === 0) return [];
+        comparison.criteria.length === 0 || comparison.sources.length < 2 ||
+        new Set(comparison.sources.map((source) => source.publisher.trim().toLowerCase())).size < 2 ||
+        !comparison.sources.some((source) => ["independent-review", "regulatory", "hands-on"].includes(source.evidenceType))) return [];
     const comparedProducts = comparison.productIds.map((id) =>
-      getPublishableProducts().find((product) => product.id === id)
+      availableProducts.find((product) => product.id === id)
     );
     if (comparedProducts.some((product) => !product)) return [];
     const validCriteria = comparison.criteria.every((criterion) =>
@@ -61,4 +64,13 @@ export function getPublishableComparisons() {
     if (!validCriteria || !validSources) return [];
     return [{ ...comparison, comparedProducts: comparedProducts as NonNullable<(typeof comparedProducts)[number]>[] }];
   });
+  const idCounts = new Map<string, number>();
+  const slugCounts = new Map<string, number>();
+  for (const comparison of eligible) {
+    idCounts.set(comparison.id, (idCounts.get(comparison.id) ?? 0) + 1);
+    slugCounts.set(comparison.slug, (slugCounts.get(comparison.slug) ?? 0) + 1);
+  }
+  return eligible.filter((comparison) =>
+    idCounts.get(comparison.id) === 1 && slugCounts.get(comparison.slug) === 1
+  );
 }
