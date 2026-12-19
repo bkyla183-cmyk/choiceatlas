@@ -23,9 +23,15 @@ function validProduct(overrides: Partial<ProductRecord> = {}): ProductRecord {
     brand: "Example Audio",
     categorySlug: "electronics",
     summary: "A test fixture used only to validate publication rules.",
+    editorialVerdict: "A bounded editorial assessment used only in automated tests.",
+    strengths: ["Documented model information", "Clear compatibility information"],
+    limitations: ["Long-term durability has not been independently established"],
     status: "published",
     lastVerifiedAt: stamp,
-    sources: [{ url: "https://example.com/specs", publisher: "Example manufacturer", checkedAt: stamp, evidenceType: "manufacturer" }],
+    sources: [
+      { url: "https://example.com/specs", publisher: "Example manufacturer", checkedAt: stamp, evidenceType: "manufacturer" },
+      { url: "https://review.example.org/headphones", publisher: "Independent Test Desk", checkedAt: stamp, evidenceType: "independent-review" }
+    ],
     images: [{ src: "/product-images/example/headphones.webp", alt: "Example headphones", sourceUrl: "https://example.com/image", usageRights: "manufacturer-press" }],
     ...overrides
   };
@@ -42,6 +48,9 @@ test("only a complete, current, evidence-backed product can be published", () =>
   assert.equal(isPublishableProduct(validProduct(), now), true);
   assert.equal(isPublishableProduct(validProduct({ status: "draft" }), now), false);
   assert.equal(isPublishableProduct(validProduct({ images: [] }), now), false);
+  assert.equal(isPublishableProduct(validProduct({ editorialVerdict: "" }), now), false);
+  assert.equal(isPublishableProduct(validProduct({ limitations: [] }), now), false);
+  assert.equal(isPublishableProduct(validProduct({ sources: [validProduct().sources[0]] }), now), false);
   assert.equal(isPublishableProduct(validProduct({ lastVerifiedAt: "2020-01-01T00:00:00.000Z" }), now), false);
   assert.equal(isPublishableProduct(validProduct({ sources: [{ url: "http://example.com", publisher: "Example", checkedAt: stamp, evidenceType: "manufacturer" }] }), now), false);
 });
