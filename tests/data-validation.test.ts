@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   isPublishableProduct,
+  getPublishableProducts,
   getApprovedOffer,
   products,
   merchantOffers,
@@ -120,5 +121,23 @@ test("comparisons publish only when all referenced products and evidence are val
     products.splice(products.indexOf(productA), 1);
     products.splice(products.indexOf(productB), 1);
     comparisons.splice(comparisons.indexOf(comparison), 1);
+  }
+});
+
+test("duplicate product IDs or slugs are excluded from static publication", () => {
+  const first = validProduct({ id: "duplicate-a", slug: "same-product-route" });
+  const second = validProduct({ id: "duplicate-b", slug: "same-product-route", brand: "Another Brand" });
+  const third = validProduct({ id: "duplicate-a", slug: "another-product-route", brand: "Third Brand" });
+  try {
+    products.push(first, second, third);
+    const published = getPublishableProducts(now);
+    assert.equal(published.some((item) => item.id === first.id), false);
+    assert.equal(published.some((item) => item.id === second.id), false);
+    assert.equal(published.some((item) => item.id === third.id), false);
+  } finally {
+    for (const item of [first, second, third]) {
+      const index = products.indexOf(item);
+      if (index >= 0) products.splice(index, 1);
+    }
   }
 });
