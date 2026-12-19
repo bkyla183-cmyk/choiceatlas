@@ -118,6 +118,10 @@ test("comparisons publish only when all referenced products and evidence are val
     products.push(productA, productB);
     comparisons.push(comparison);
     assert.equal(getPublishableComparisons().some((item) => item.id === comparison.id), true);
+    const fullSources = comparison.sources;
+    comparison.sources = [fullSources[0]];
+    assert.equal(getPublishableComparisons().some((item) => item.id === comparison.id), false);
+    comparison.sources = fullSources;
     productB.sources = [];
     assert.equal(getPublishableComparisons().some((item) => item.id === comparison.id), false);
   } finally {
