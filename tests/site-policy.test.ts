@@ -49,8 +49,8 @@ test("shared layout publishes useful search metadata and accessibility defaults"
     read("../src/layouts/BaseLayout.astro"),
     read("../src/styles/global.css")
   ]);
-  assert.match(layout, /"@type":"SearchAction"/);
-  assert.match(layout, /query-input/);
+  assert.match(layout, /"@type":"WebSite"/);
+  assert.doesNotMatch(layout, /"@type":"SearchAction"/);
   assert.match(layout, /og:locale/);
   assert.match(layout, /twitter:description/);
   assert.match(layout, /Skip to content/);
