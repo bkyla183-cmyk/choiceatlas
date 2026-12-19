@@ -72,3 +72,14 @@ test("original cat and dog guides are linked and included in the public sitemap"
   assert.match(about, /Evidence before recommendations/i);
   assert.match(about, /Editorial independence and commercial relationships/i);
 });
+
+test("custom 404 page is helpful, noindex, and has no canonical target", async () => {
+  const [notFound, layout] = await Promise.all([
+    read("../src/pages/404.astro"),
+    read("../src/layouts/BaseLayout.astro")
+  ]);
+  assert.match(notFound, /indexable=\{false\}/);
+  assert.match(notFound, /canonicalPath=\{null\}/);
+  assert.match(notFound, /Return to the homepage/);
+  assert.match(layout, /canonicalPath\?:string\|null/);
+});
