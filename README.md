@@ -37,7 +37,7 @@ Set `PUBLIC_SITE_URL` to the canonical HTTPS origin before building so canonical
 - `src/data/comparisons.ts`: evidence-gated comparison records
 - `src/pages/products/[slug].astro` and `src/pages/compare/[slug].astro`: static research page templates
 - `src/styles/`: responsive design system
-- `docs/`: architecture, editorial standards, market research, affiliate readiness, SEO/content roadmap, and pre-launch release gates
+- `docs/`: architecture, editorial standards, market research, affiliate readiness, SEO/content roadmap, hosting decision, and pre-launch release gates
 - `.github/workflows/ci.yml`: automated checks on pushes and pull requests
 
 Empty product and offer arrays are intentional. No product is reviewed, ranked, or tested until its evidence and editorial record exist.
