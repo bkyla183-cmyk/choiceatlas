@@ -12,7 +12,7 @@ const { comparison } = Astro.props;
     <span class="eyebrow">Evidence-backed comparison</span>
     <h1>{comparison.title}</h1>
     <p class="category-lead">{comparison.introduction}</p>
-    <div class="product-meta"><span>Methodology</span><time>{comparison.methodologyVersion}</time><span>Updated</span><time datetime={new Date(comparison.updatedAt).toISOString()}>{new Date(comparison.updatedAt).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}</time></div>
+    <div class="product-meta"><span>Methodology</span><span>{comparison.methodologyVersion}</span><span>Updated</span><time datetime={new Date(comparison.updatedAt).toISOString()}>{new Date(comparison.updatedAt).toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}</time></div>
     <div class="comparison-products">
       {comparison.comparedProducts.map((product)=><section class="comparison-product"><span class="eyebrow">{product.brand}</span><h2>{product.name}</h2>{product.model && <p>{product.model}</p>}<a href={`/products/${product.slug}/`}>Read product research →</a></section>)}
     </div>
