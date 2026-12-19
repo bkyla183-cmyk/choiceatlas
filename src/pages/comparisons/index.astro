@@ -1,0 +1,14 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishableComparisons } from "../../data/comparisons";
+const publishedComparisons = getPublishableComparisons();
+---
+<BaseLayout title="Product Comparisons" description="Evidence-led product comparisons with visible criteria, sources, and clear trade-offs." canonicalPath="/comparisons/">
+  <section class="container prose comparison-index">
+    <span class="eyebrow">Compare with context</span>
+    <h1>Product comparisons, without the guesswork.</h1>
+    <p class="directory-intro">Side-by-side research should show what was compared, why it matters, and where each fact came from. We publish comparisons only when every included product and criterion has supporting evidence.</p>
+    {publishedComparisons.length > 0 ? <div class="comparison-list">{publishedComparisons.map((comparison)=><a class="comparison-list-card" href={`/comparisons/${comparison.slug}/`}><span class="eyebrow">Evidence-backed comparison</span><h2>{comparison.title}</h2><p>{comparison.introduction}</p><span class="guide-card-link">View comparison →</span></a>)}</div> : <aside class="research-note comparison-empty"><strong>No comparisons have passed publication review yet.</strong><p>We are building the research framework first. This page will list comparisons only after product evidence, source freshness, and editorial methodology are verified. No rankings or recommendations are fabricated to fill the page.</p></aside>}
+    <p class="directory-disclaimer">A comparison is not a universal winner list. Product suitability depends on needs, compatibility, market availability, and current information.</p>
+  </section>
+</BaseLayout>
