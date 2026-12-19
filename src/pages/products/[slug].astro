@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { products, isPublishableProduct, getApprovedOffersForProduct } from "../../data/catalog";
+import { getPublishableProducts, getApprovedOffersForProduct } from "../../data/catalog";
 import { markets, formatMarketPrice } from "../../data/markets";
 export function getStaticPaths() {
-  return products.filter(isPublishableProduct).map((product) => ({ params: { slug: product.slug }, props: { product } }));
+  return getPublishableProducts().map((product) => ({ params: { slug: product.slug }, props: { product } }));
 }
 const { product } = Astro.props;
 const updated = new Date(product.lastVerifiedAt);
