@@ -91,3 +91,15 @@ test("merchant links carry a nearby affiliate disclosure and safe link attribute
   assert.match(product, /rel="sponsored nofollow noopener noreferrer"/);
   assert.match(product, /opens in a new tab/);
 });
+
+test("thin category detail pages and the 404 route stay out of the index and sitemap", async () => {
+  const [category, sitemap, notFound] = await Promise.all([
+    read("../src/pages/categories/[slug].astro"),
+    read("../src/pages/sitemap.xml.ts"),
+    read("../src/pages/404.astro")
+  ]);
+  assert.match(category, /indexable=\{false\}/);
+  assert.doesNotMatch(sitemap, /categories\/\$\{category\.slug\}/);
+  assert.doesNotMatch(sitemap, /404/);
+  assert.match(notFound, /indexable=\{false\}/);
+});
