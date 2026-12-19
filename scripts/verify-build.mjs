@@ -37,7 +37,7 @@ for (const file of htmlFiles) {
   const h1Count = (html.match(/<h1(?:\s|>)/gi) || []).length;
   if (h1Count !== 1) failures.push(`${relative}: expected exactly one H1, found ${h1Count}`);
 
-  const refs = [...html.matchAll(/\b(?:href|src)=["']([^"']+)["']/gi)];
+  const refs = [...html.matchAll(/\b(?:href|src|action|poster)=["']([^"']+)["']/gi)];
   for (const [, raw] of refs) {
     const target = localTarget(raw, file);
     if (!target) continue;
