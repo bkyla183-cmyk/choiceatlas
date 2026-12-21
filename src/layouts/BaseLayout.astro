@@ -56,7 +56,7 @@ const currentPath=Astro.url.pathname;
         <nav class="primary-nav" aria-label="Main navigation">
           {navItems.map((item)=><a href={item.href} aria-current={currentPath===item.href || (item.href!=="/" && currentPath.startsWith(item.href))?"page":undefined}>{item.label}</a>)}
         </nav>
-        <a class="header-search-link" href="/categories/" aria-label="Search categories and research topics"><span aria-hidden="true">⌕</span> Explore</a>
+        <a class="header-search-link" href="/search/" aria-label="Search categories, topics, and buying guides"><span aria-hidden="true">⌕</span> Search</a>
       </div>
     </header>
     <main id="main"><slot/></main>
