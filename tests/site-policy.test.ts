@@ -285,3 +285,14 @@ test("site-wide search is discoverable, useful, and excluded from the editorial 
   assert.match(categories, /terms\.every/);
   assert.doesNotMatch(sitemap, /path:\s*["']\/search\//);
 });
+
+test("core product comparison guide includes authoritative evidence and specialist pathways", async () => {
+  const guide = await read("../src/pages/guides/how-to-compare-products.astro");
+  assert.match(guide, /cpsc\.gov\/Recalls/);
+  assert.match(guide, /ftc\.gov\/business-guidance\/resources\/consumer-reviews-testimonials-rule-questions-answers/);
+  assert.match(guide, /ftc\.gov\/business-guidance\/resources\/ftcs-endorsement-guides/);
+  assert.match(guide, /how-to-check-product-recalls/);
+  assert.match(guide, /how-to-evaluate-product-reviews/);
+  assert.match(guide, /how-to-compare-total-cost-of-ownership/);
+  assert.match(guide, /how-to-compare-warranties-and-returns/);
+});
