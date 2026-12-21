@@ -267,3 +267,21 @@ test("Cloudflare static headers harden the site and keep preview hosts out of se
   assert.match(headers, /X-Robots-Tag: noindex/);
   assert.doesNotMatch(headers, /Strict-Transport-Security/);
 });
+
+test("site-wide search is discoverable, useful, and excluded from the editorial sitemap", async () => {
+  const [search, layout, home, categories, sitemap] = await Promise.all([
+    read("../src/pages/search.astro"),
+    read("../src/layouts/BaseLayout.astro"),
+    read("../src/pages/index.astro"),
+    read("../src/pages/categories/index.astro"),
+    read("../src/pages/sitemap.xml.ts")
+  ]);
+  assert.match(search, /indexable=\{false\}/);
+  assert.match(search, /name="q"/);
+  assert.match(search, /site-search-data/);
+  assert.match(search, /words\.every/);
+  assert.match(layout, /href="\/search\//);
+  assert.match(home, /action="\/search\//);
+  assert.match(categories, /terms\.every/);
+  assert.doesNotMatch(sitemap, /path:\s*["']\/search\//);
+});
