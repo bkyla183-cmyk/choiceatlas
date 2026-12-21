@@ -1,0 +1,105 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { categories } from "../data/categories";
+
+const guides = [
+  { title: "How to compare products", description: "A practical framework for comparing specifications, fit, evidence, warranties, and trade-offs.", href: "/guides/how-to-compare-products/", terms: "comparison research specifications product models" },
+  { title: "How to choose cat litter", description: "Compare litter types, box setup, access, cleaning, and the needs of the individual cat.", href: "/guides/how-to-choose-cat-litter/", terms: "cats pet supplies litter" },
+  { title: "How to choose cat supplies", description: "A decision guide to everyday cat essentials, suitability, safety, and care.", href: "/guides/how-to-choose-cat-supplies/", terms: "cats pet supplies" },
+  { title: "How to choose dog supplies", description: "Evaluate dog essentials by size, life stage, fit, materials, and intended use.", href: "/guides/how-to-choose-dog-supplies/", terms: "dogs pet supplies" },
+  { title: "How to choose dog car safety equipment", description: "Check fit, vehicle compatibility, restraint claims, and relevant safety evidence.", href: "/guides/how-to-choose-dog-car-safety/", terms: "dogs automotive car travel harness crate safety" },
+  { title: "How to read pet food labels", description: "Understand nutritional adequacy statements, life stages, calories, and feeding directions.", href: "/guides/how-to-read-pet-food-labels/", terms: "cats dogs food nutrition ingredients" },
+  { title: "How to evaluate product reviews", description: "Identify review quality, source independence, testing evidence, and common warning signs.", href: "/guides/how-to-evaluate-product-reviews/", terms: "reviews evidence research testing" },
+  { title: "How to compare warranties and returns", description: "Check warranty coverage, exclusions, return windows, and who is responsible.", href: "/guides/how-to-compare-warranties-and-returns/", terms: "warranty returns support consumer rights" },
+  { title: "How to check product recalls", description: "Find official recall notices and verify the exact model, batch, and market.", href: "/guides/how-to-check-product-recalls/", terms: "recall safety regulator model product" },
+  { title: "How to compare total cost of ownership", description: "Look beyond the purchase price to consumables, maintenance, energy, and replacement costs.", href: "/guides/how-to-compare-total-cost-of-ownership/", terms: "price cost ownership running costs value" }
+];
+
+const searchItems = [
+  ...categories.map((category) => ({
+    title: category.name,
+    description: category.description,
+    href: `/categories/${category.slug}/`,
+    type: "Category",
+    terms: [...category.subcategories, ...(category.groups ?? []).flatMap((group) => [group.label, ...group.items])].join(" ")
+  })),
+  ...guides.map((guide) => ({ ...guide, type: "Buying guide" }))
+];
+const safeSearchItems = JSON.stringify(searchItems).replace(/</g, "\\u003c");
+---
+<BaseLayout title="Search product research and buying guides" description="Search ChoiceAtlas categories, product research topics, and practical buying guides." canonicalPath="/search/" indexable={false}>
+  <section class="container prose search-page">
+    <span class="eyebrow">Explore ChoiceAtlas</span>
+    <h1>What are you looking for?</h1>
+    <p class="directory-intro">Search categories, product topics, and practical buying guides. Results link to research areas and guides—not product rankings.</p>
+    <form class="directory-search" id="site-search-form" role="search">
+      <label class="sr-only" for="site-search-input">Search ChoiceAtlas</label>
+      <span aria-hidden="true">⌕</span>
+      <input id="site-search-input" name="q" type="search" placeholder="Try “cat litter”, “warranty”, or “laptop”…" autocomplete="off" />
+      <button type="submit">Search</button>
+    </form>
+    <p class="search-status" id="site-search-status" aria-live="polite">Enter a topic to explore the research library.</p>
+    <div id="site-search-results" class="search-results" aria-live="polite"></div>
+    <noscript><p>JavaScript is needed for instant search. You can also <a href="/categories/">browse all categories</a> or <a href="/guides/">browse all buying guides</a>.</p></noscript>
+    <script type="application/json" id="site-search-data" set:html={safeSearchItems}></script>
+  </section>
+  <script>
+    const input = document.querySelector<HTMLInputElement>("#site-search-input");
+    const form = document.querySelector<HTMLFormElement>("#site-search-form");
+    const status = document.querySelector<HTMLElement>("#site-search-status");
+    const results = document.querySelector<HTMLElement>("#site-search-results");
+    const dataNode = document.querySelector<HTMLScriptElement>("#site-search-data");
+    const items = dataNode?.textContent ? JSON.parse(dataNode.textContent) as Array<{title:string;description:string;href:string;type:string;terms?:string}> : [];
+    if (input && form && status && results) {
+      const params = new URLSearchParams(window.location.search);
+      input.value = params.get("q") ?? "";
+      const render = () => {
+        const query = input.value.trim().toLocaleLowerCase();
+        results.replaceChildren();
+        if (!query) {
+          status.textContent = "Enter a topic to explore the research library.";
+          return;
+        }
+        const words = query.split(/\\s+/).filter(Boolean);
+        const matches = items.filter((item) => {
+          const haystack = `${item.title} ${item.description} ${item.type} ${item.terms ?? ""}`.toLocaleLowerCase();
+          return words.every((word) => haystack.includes(word));
+        });
+        status.textContent = `${matches.length} result${matches.length === 1 ? "" : "s"} for “${input.value.trim()}”`;
+        for (const item of matches) {
+          const article = document.createElement("article");
+          article.className = "search-result-card";
+          const label = document.createElement("span");
+          label.className = "eyebrow";
+          label.textContent = item.type;
+          const heading = document.createElement("h2");
+          const link = document.createElement("a");
+          link.href = item.href;
+          link.textContent = item.title;
+          heading.append(link);
+          const description = document.createElement("p");
+          description.textContent = item.description;
+          article.append(label, heading, description);
+          results.append(article);
+        }
+        if (!matches.length) {
+          const message = document.createElement("p");
+          message.className = "empty-search";
+          message.textContent = "No matching research found. Try a broader term or browse all categories and guides.";
+          results.append(message);
+        }
+      };
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const url = new URL(window.location.href);
+        const query = input.value.trim();
+        if (query) url.searchParams.set("q", query);
+        else url.searchParams.delete("q");
+        window.history.replaceState({}, "", url);
+        render();
+      });
+      input.addEventListener("input", render);
+      render();
+    }
+  </script>
+</BaseLayout>
