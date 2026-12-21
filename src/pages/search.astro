@@ -60,7 +60,7 @@ const safeSearchItems = JSON.stringify(searchItems).replace(/</g, "\\u003c");
           status.textContent = "Enter a topic to explore the research library.";
           return;
         }
-        const words = query.split(/\\s+/).filter(Boolean);
+        const words = query.split(/\s+/).filter(Boolean);
         const matches = items.filter((item) => {
           const haystack = `${item.title} ${item.description} ${item.type} ${item.terms ?? ""}`.toLocaleLowerCase();
           return words.every((word) => haystack.includes(word));
