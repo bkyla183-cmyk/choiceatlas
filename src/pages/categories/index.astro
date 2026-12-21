@@ -29,10 +29,12 @@ const searchableCategories=categories.map((category)=>({
       const queryFromUrl = new URLSearchParams(window.location.search).get("q") ?? "";
       if (queryFromUrl) input.value = queryFromUrl;
       const filter = () => {
-        const query = input.value.trim().toLowerCase();
+        const query = input.value.trim().toLocaleLowerCase();
+        const terms = query.split(/\s+/).filter(Boolean);
         let visible = 0;
         for (const card of cards) {
-          const match = !query || (card.dataset.search ?? "").includes(query);
+          const haystack = card.dataset.search ?? "";
+          const match = !query || terms.every((term) => haystack.includes(term));
           card.hidden = !match;
           if (match) visible += 1;
         }
