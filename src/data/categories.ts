@@ -20,6 +20,18 @@ export const categories: Category[] = [
       {label:"Cat supplies",items:["Cat food","Cat litter","Cat furniture and trees","Cat toys","Cat carriers","Cat grooming","Cat health accessories","Cat feeding and water","Cat beds","Cat scratching","Cat collars and harnesses","Cat travel","Cat safety"]},
       {label:"Dog supplies",items:["Dog food","Dog treats","Dog beds","Dog crates and gates","Dog toys","Dog collars and harnesses","Dog leashes","Dog grooming","Dog feeding and water","Dog travel","Dog training","Dog safety"]}
     ]
+  },
+  {
+    slug:"ai-tools", name:"AI Tools", description:"Research and compare AI software for writing, research, image and video creation, voice, coding, automation, and business workflows. Plans and capabilities must be checked against current official documentation.",
+    subcategories:["AI writing and editing","AI research and knowledge assistants","AI image generation and design","AI video generation and avatars","AI voice and speech","AI transcription and meeting notes","AI coding assistants","AI agents and automation","AI presentation tools","AI translation and localization","AI customer support","AI productivity assistants"]
+  },
+  {
+    slug:"financial-tools", name:"Financial Tools", description:"Compare business finance software and financial operations tools by fees, supported countries, eligibility, integrations, security, and terms. ChoiceAtlas does not provide investment, lending, or personalized financial advice.",
+    subcategories:["Business banking and multi-currency accounts","International payments and transfers","Business cards and spend management","Expense management","Invoicing and billing","Accounting and bookkeeping","Payroll software","Tax preparation software","Cash-flow management","Budgeting software","Payment gateways","Financial reporting"]
+  },
+  {
+    slug:"business-software", name:"Business Software", description:"Evaluate software that helps teams run, market, sell, secure, and grow a business, using current feature documentation and transparent pricing.",
+    subcategories:["CRM software","Email marketing platforms","SEO and content tools","Project management","Team collaboration","Website builders and hosting","E-commerce platforms","Customer support software","Cybersecurity software","Cloud storage and backup","HR and recruitment software","Analytics and reporting"]
   }
 ];
 
