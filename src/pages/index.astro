@@ -1,20 +1,20 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import {categories} from "../data/categories";
-const description="Explore independent product research, practical buying guides, and evidence-led comparisons across technology, home, lifestyle, and pet supplies.";
+const description="Explore independent product research, practical buying guides, and evidence-led comparisons across everyday products, AI tools, and business software.";
 const pets=categories.find((category)=>category.slug==="pet-supplies");
-const otherCategories=categories.filter((category)=>category.slug!=="pet-supplies");
+const featuredCategories=categories.filter((category)=>["electronics","home","beauty","ai-tools","financial-tools","business-software"].includes(category.slug));
 ---
-<BaseLayout title="Independent Product Research & Buying Guides" description={description} canonicalPath="/">
+<BaseLayout title="Independent Product, AI & Software Research" description={description} canonicalPath="/">
   <section class="hero hero-home hero-pets">
     <div class="container hero-layout">
       <div class="hero-copy">
         <span class="eyebrow">Independent research. Better everyday decisions.</span>
         <h1>Smarter choices.<br/><span class="hero-highlight">Better buys.</span></h1>
-        <p>Independent product research, clear comparisons, and practical buying guides to help you make confident decisions across everyday categories.</p>
+        <p>Independent product research, clear comparisons, and practical buying guides for the products, AI tools, and business software you rely on.</p>
         <form class="hero-search" action="/search/" method="get" role="search">
           <label class="sr-only" for="category-search-home">Search categories and topics</label>
-          <input id="category-search-home" type="search" name="q" placeholder="Search categories or topics…" autocomplete="off"/>
+          <input id="category-search-home" type="search" name="q" placeholder="Search products, AI tools, or software…" autocomplete="off"/>
           <button type="submit">Search</button>
         </form>
         <div class="hero-actions">
@@ -57,9 +57,9 @@ const otherCategories=categories.filter((category)=>category.slug!=="pet-supplie
 
   <section class="section section-categories">
     <div class="container">
-      <div class="section-heading section-heading-row"><div><span class="eyebrow">Explore the atlas</span><h2>Research across everyday categories.</h2><p class="section-lead">A growing directory built to make product research easier to navigate.</p></div><a class="section-link" href="/categories/">Browse all <span aria-hidden="true">→</span></a></div>
+      <div class="section-heading section-heading-row"><div><span class="eyebrow">Explore the atlas</span><h2>Research across products and technology.</h2><p class="section-lead">From everyday essentials to the software shaping how people work.</p></div><a class="section-link" href="/categories/">Browse all categories <span aria-hidden="true">→</span></a></div>
       <div class="category-grid home-category-grid">
-        {otherCategories.slice(0,6).map((category,index)=><a class="category-card home-category-card" href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h3>{category.name}</h3><p>{category.description}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}
+        {featuredCategories.map((category,index)=><a class="category-card home-category-card" href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h3>{category.name}</h3><p>{category.description}</p><span class="card-arrow" aria-hidden="true">↗</span></a>)}
       </div>
     </div>
   </section>
@@ -68,13 +68,13 @@ const otherCategories=categories.filter((category)=>category.slug!=="pet-supplie
     <div class="container home-editorial-grid">
       <article class="editorial-feature editorial-dark">
         <span class="eyebrow">Our review process</span><h2>Transparent. Thorough. Unbiased.</h2>
-        <p>Understand how we evaluate sources, distinguish desk research from hands-on testing, and explain product trade-offs.</p>
+        <p>Understand how we evaluate sources, distinguish desk research from hands-on testing, and explain product and software trade-offs.</p>
         <a class="button button-gold" href="/editorial-standards/">Explore our standards <span aria-hidden="true">→</span></a>
       </article>
       <article class="editorial-feature editorial-light">
-        <span class="eyebrow">Buying guide</span><h2>Know what to compare before you buy.</h2>
-        <p>A practical framework for checking product claims, compatibility, quality, and total cost.</p>
-        <a class="button" href="/guides/how-to-compare-products/">Read the guide <span aria-hidden="true">→</span></a>
+        <span class="eyebrow">AI and business software</span><h2>Compare what matters before you subscribe.</h2>
+        <p>Check real plan limits, billing terms, supported regions, integrations, privacy documentation, and total cost.</p>
+        <a class="button" href="/categories/ai-tools/">Explore AI tools <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </section>
@@ -101,6 +101,6 @@ const otherCategories=categories.filter((category)=>category.slug!=="pet-supplie
     </div>
   </section>
   <section class="section section-note">
-    <div class="container note-inner"><div><span class="eyebrow">Our commitment</span><h2>Useful information first. Commercial links second.</h2><p>Retailer relationships never determine our editorial conclusions. When commercial links are introduced, they will be clearly disclosed and kept separate from research judgments.</p></div><a class="button secondary-dark" href="/about/">About ChoiceAtlas</a></div>
+    <div class="container note-inner"><div><span class="eyebrow">Our commitment</span><h2>Useful information first. Commercial links second.</h2><p>Retailer and software relationships never determine our editorial conclusions. When commercial links are introduced, they will be clearly disclosed and kept separate from research judgments.</p></div><a class="button secondary-dark" href="/about/">About ChoiceAtlas</a></div>
   </section>
 </BaseLayout>
