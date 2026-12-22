@@ -6,19 +6,19 @@ const searchableCategories=categories.map((category)=>({
   searchText:[category.name,category.description,...category.subcategories,...(category.groups??[]).flatMap((group)=>[group.label,...group.items])].join(" ").toLowerCase()
 }));
 ---
-<BaseLayout title="Product Categories" description="Explore ChoiceAtlas product categories and find research topics by need." canonicalPath="/categories/">
+<BaseLayout title="Product, AI and Business Software Categories" description="Explore independent research categories covering consumer products, AI tools, financial software, and business platforms." canonicalPath="/categories/">
   <section class="container prose category-directory">
     <span class="eyebrow">Explore ChoiceAtlas</span>
     <h1>Find the right place to start.</h1>
-    <p class="directory-intro">Browse by category or search for a product area. We publish recommendations only when the research is ready and the evidence can be explained.</p>
+    <p class="directory-intro">Browse independent research areas across everyday products, AI tools, financial operations, and business software. We publish recommendations only when the research is ready and the evidence can be explained.</p>
     <label class="sr-only" for="category-filter">Search categories and topics</label>
-    <form class="directory-search" action="/categories/" method="get" role="search"><span aria-hidden="true">⌕</span><input id="category-filter" name="q" type="search"  placeholder="Search categories and topics…" autocomplete="off" aria-controls="category-results" aria-describedby="search-status"/><kbd aria-hidden="true">/</kbd><button type="submit">Search</button></form>
-    <p class="search-status" id="search-status" aria-live="polite">{`${categories.length} categories`}</p>
+    <form class="directory-search" action="/categories/" method="get" role="search"><span aria-hidden="true">⌕</span><input id="category-filter" name="q" type="search" placeholder="Search products, AI tools, or software…" autocomplete="off" aria-controls="category-results" aria-describedby="search-status"/><kbd aria-hidden="true">/</kbd><button type="submit">Search</button></form>
+    <p class="search-status" id="search-status" aria-live="polite">{`${categories.length} research categories`}</p>
     <div class="category-grid directory-grid" id="category-results">
       {searchableCategories.map((category,index)=><a class="category-card directory-card" data-search={category.searchText} href={`/categories/${category.slug}/`}><span class="category-index">{String(index+1).padStart(2,"0")}</span><h2>{category.name}</h2><p>{category.description}</p><span class="subcategory-preview">{category.groups ? category.groups.map((group)=>`${group.label}: ${group.items.length}`).join(" · ") : category.subcategories.slice(0,4).join(" · ")}{!category.groups && category.subcategories.length>4 ? " · More" : ""}</span><span class="card-arrow" aria-hidden="true">↗</span></a>)}
     </div>
     <p class="empty-search" id="empty-search" hidden>No matching category or topic yet. Try a broader term.</p>
-    <p class="directory-disclaimer">A category is a research area, not a product endorsement. Listings do not imply that products have been reviewed, tested, or ranked.</p>
+    <p class="directory-disclaimer">A category is a research area, not a product endorsement. Listings do not imply that products have been reviewed, tested, or ranked. Financial software coverage is informational and is not personal financial or investment advice.</p>
   </section>
   <script>
     const input = document.querySelector<HTMLInputElement>("#category-filter");
@@ -38,7 +38,7 @@ const searchableCategories=categories.map((category)=>({
           card.hidden = !match;
           if (match) visible += 1;
         }
-        status.textContent = query ? `${visible} matching categor${visible === 1 ? "y" : "ies"}` : `${visible} categories`;
+        status.textContent = query ? `${visible} matching categor${visible === 1 ? "y" : "ies"}` : `${visible} research categories`;
         empty.hidden = visible !== 0;
       };
       input.addEventListener("input", filter);
